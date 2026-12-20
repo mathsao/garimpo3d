@@ -19,10 +19,14 @@ def _stats(itens: list[dict]) -> dict:
     precos = [i["preco"] for i in itens if i["preco"] > 0]
     vendas = [i["vendas"] for i in itens]
     total = sum(vendas) or 1
-    por_loja = Counter()
-    for i in itens:
-        por_loja[i.get("loja") or "?"] += i["vendas"]
-    top3 = sum(v for _, v in por_loja.most_common(3)) / total
+    com_loja = [i for i in itens if i.get("loja")]
+    if len(com_loja) >= len(itens) * 0.6:
+        por_loja = Counter()
+        for i in itens:
+            por_loja[i.get("loja") or "?"] += i["vendas"]
+        top3 = sum(v for _, v in por_loja.most_common(3)) / total
+    else:  # a plataforma não mostra a loja: mede pela concentração nos 3 maiores anúncios
+        top3 = sum(sorted(vendas, reverse=True)[:3]) / total
     com_venda = sum(1 for v in vendas if v > 0)
     return {
         "anuncios": len(itens),

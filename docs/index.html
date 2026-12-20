@@ -57,6 +57,10 @@
   .cp{background:none;border:1px solid var(--line);color:var(--acc);border-radius:6px;padding:1px 8px;font-size:11px;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500}
   pre.desc{background:#0c0d0f;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:360px;overflow:auto}
   .btn.sm{padding:5px 10px;font-size:12px;text-decoration:none}
+  .prods{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+  .prod{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start;font-size:13px}
+  .prod img,.semimg{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#fff;display:block}
+  .aviso.info{background:#132029;border-color:#1f3d52;color:#bcd9ee}
   .hidden{display:none}
 </style>
 </head>
@@ -109,6 +113,8 @@ async function carregar() {
   FILA = (await pegar('data/fila.json')) || [];
   if (!G) { document.getElementById('atualizado').textContent = 'ainda sem dados — rode o garimpo'; return; }
   document.getElementById('atualizado').textContent = 'atualizado em ' + new Date(G.atualizado).toLocaleString('pt-BR');
+  const cn = G.coletas_navegador || {};
+  if (!G.demo && Object.keys(cn).length) document.getElementById('aviso').innerHTML = `<div class="aviso info">Dados reais. ${Object.entries(cn).map(([f,d]) => `${f === 'mercadolivre' ? 'Mercado Livre' : f === 'makerworld' ? 'MakerWorld' : f}: coletado em ${new Date(d).toLocaleString('pt-BR')}`).join(' · ')}. Shopee entra quando as chaves de afiliado forem cadastradas. No Mercado Livre, as vendas são o mínimo mostrado no anúncio (ex.: “+100 vendidos”).</div>`;
   if (G.demo) document.getElementById('aviso').innerHTML = '<div class="aviso">Dados de exemplo (inventados). Configure as chaves e rode o garimpo para ver dados reais.</div>';
   nichos(); fila(); calc();
 }
@@ -130,19 +136,23 @@ function nichos() {
     const mercado = plats.map(([p,v]) => `<tr><td>${NOMES[p]}</td><td class="n">${v.anuncios}</td><td class="n">${R(v.preco_mediano)}</td>
       <td class="n">${v.vendas_total.toLocaleString('pt-BR')}</td><td class="n">${P(v.concentracao_top3)}</td>
       <td class="n ${v.lucro_no_preco_mediano.lucro>=0?'pos':'neg'}">${R(v.lucro_no_preco_mediano.lucro)}</td></tr>`).join('');
-    const top = plats.flatMap(([p,v]) => v.top.slice(0,5).map(i => ({...i, p}))).sort((a,b) => b.vendas-a.vendas).slice(0,8)
-      .map(i => `<tr><td><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.titulo.slice(0,60))}</a><div class="mut sm">${NOMES[i.p]} · ${esc(i.loja)}</div></td>
-      <td class="n">${R(i.preco)}</td><td class="n">${i.vendas}</td></tr>`).join('');
-    const modelos = (t.modelos||[]).map(m => `<tr><td><a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.titulo.slice(0,60))}</a>
-      <div class="sm">${licenca(m)}</div></td><td class="n">${(m.downloads||0).toLocaleString('pt-BR')}</td></tr>`).join('');
+    const top = plats.flatMap(([p,v]) => v.top.slice(0,8).map(i => ({...i, p}))).sort((a,b) => b.vendas-a.vendas).slice(0,8)
+      .map(i => `<div class="prod">${i.imagem ? `<a href="${esc(i.link)}" target="_blank" rel="noopener"><img src="${esc(i.imagem)}" alt="" loading="lazy"></a>` : '<div class="semimg"></div>'}
+      <div><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.titulo)}</a>
+      <div class="sm mut">${NOMES[i.p]}${i.loja ? ' · ' + esc(i.loja) : ''}${i.anuncio_pago ? ' · <span class="lic-q">anúncio pago</span>' : ''}</div>
+      <div class="sm"><b>${R(i.preco)}</b> · ${i.vendas ? '+' + i.vendas.toLocaleString('pt-BR') + ' vendidos' : 'sem vendas informadas'}</div></div></div>`).join('');
+    const modelos = (t.modelos||[]).map(m => `<div class="prod">${m.imagem ? `<a href="${esc(m.link)}" target="_blank" rel="noopener"><img src="${esc(m.imagem)}" alt="" loading="lazy"></a>` : '<div class="semimg"></div>'}
+      <div><a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.titulo)}</a>
+      <div class="sm">${licenca(m)}</div>
+      <div class="sm mut">${(m.downloads||0).toLocaleString('pt-BR')} downloads · ${(m.impressoes||0).toLocaleString('pt-BR')} impressões${m.autor ? ' · ' + esc(m.autor) : ''}</div></div></div>`).join('');
     return `<article class="card">
       <div class="row"><div><h3>${esc(t.termo)}</h3><span class="pill ${sit}">${sit}</span> ${tend}</div>
       <div class="nota">${t.nota.toFixed(1)}</div></div>
       <p class="mut sm">Custo da peça: <b style="color:var(--txt)">${R(t.custo_peca)}</b> (${t.peca.peso_g} g · ${t.peca.horas} h)</p>
       <table><tr><th>Preço sugerido</th><th class="n">Preço</th><th class="n">Lucro</th><th class="n">Mínimo</th><th class="n">Kit 2 / 3</th></tr>${precos}</table>
       ${mercado ? `<details open><summary>Mercado</summary><table><tr><th></th><th class="n">Anúncios</th><th class="n">Mediana</th><th class="n">Vendas</th><th class="n">Top 3 lojas</th><th class="n">Seu lucro na mediana</th></tr>${mercado}</table></details>` : '<p class="mut sm">Sem dados de mercado ainda.</p>'}
-      ${top ? `<details><summary>Mais vendidos</summary><table><tr><th>Anúncio</th><th class="n">Preço</th><th class="n">Vendas</th></tr>${top}</table></details>` : ''}
-      ${modelos ? `<details><summary>Modelos no MakerWorld (${t.modelos.length})</summary><table><tr><th>Modelo</th><th class="n">Downloads</th></tr>${modelos}</table></details>` : ''}
+      ${top ? `<details open><summary>Mais vendidos (anúncios reais)</summary><div class="prods">${top}</div></details>` : ''}
+      ${modelos ? `<details><summary>Modelos no MakerWorld (${t.modelos.length})</summary><div class="prods">${modelos}</div></details>` : ''}
     </article>`;
   }).join('') || '<p class="mut">Nenhum termo analisado.</p>';
 }

@@ -39,9 +39,38 @@ def _agora():
 
 
 # ------------------------------------------------------------------ garimpar
+COLETA = DADOS.parent.parent / "coleta"
+
+
+def _coleta_salva(fonte: str, termo: str) -> list[dict]:
+    """Dados coletados no navegador (pasta coleta/), usados quando a API não traz nada."""
+    try:
+        return json.loads((COLETA / f"{fonte}.json").read_text(encoding="utf-8"))["termos"].get(termo, [])
+    except FileNotFoundError:
+        return []
+
+
+def _coletar_padrao(plat, termo, n):
+    itens = PLATAFORMAS[plat](termo, n)
+    return itens or _coleta_salva(plat, termo)[:n]
+
+
+def _modelos_padrao(termo, n):
+    try:
+        modelos = makerworld.buscar(termo, n)
+    except Exception as e:
+        print(f"[makerworld] falhou: {e}")
+        modelos = []
+    if not modelos:
+        modelos = _coleta_salva("makerworld", termo)[:n]
+    for m in modelos:
+        m.setdefault("venda_permitida", makerworld._permite_venda(m.get("licenca")))
+    return modelos
+
+
 def garimpar(cfg: dict, coletar=None, buscar_modelos=None) -> dict:
-    coletar = coletar or (lambda plat, termo, n: PLATAFORMAS[plat](termo, n))
-    buscar_modelos = buscar_modelos or makerworld.buscar
+    coletar = coletar or _coletar_padrao
+    buscar_modelos = buscar_modelos or _modelos_padrao
     historico = _ler(HISTORICO, {})
     termos = []
     for termo in cfg["termos_busca"]:
@@ -68,7 +97,10 @@ def garimpar(cfg: dict, coletar=None, buscar_modelos=None) -> dict:
         historico[termo] = historico[termo][-60:]
         termos.append(analise)
     termos.sort(key=lambda t: t["nota"], reverse=True)
-    saida = {"atualizado": _agora(), "termos": termos,
+    fontes = {}
+    for f in COLETA.glob("*.json") if COLETA.exists() else []:
+        fontes[f.stem] = json.loads(f.read_text(encoding="utf-8")).get("coletado")
+    saida = {"atualizado": _agora(), "termos": termos, "coletas_navegador": fontes,
              "config": {"custos": cfg["custos"], "taxas": cfg["taxas"]}}
     _salvar(GARIMPO, saida)
     _salvar(HISTORICO, historico)
