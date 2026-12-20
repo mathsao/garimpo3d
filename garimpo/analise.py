@@ -193,9 +193,9 @@ def oportunidades(cfg: dict, termo: str, itens: list[dict], modelos: list[dict],
         margem = ganhos["mercadolivre" if i["plataforma"] == "mercadolivre" else "shopee"]["margem"]
         marca = marca_registrada(i["titulo"]) or (marca_registrada(modelo["titulo"]) if modelo else None)
         pontos = (
-            min(math.log10(i["vendas"] + 1) / 4, 1) * 45
-            + max(0, min(margem / 0.4, 1)) * 25
-            + {"alta": 20, "média": 12, "baixa": 4}[confianca(sim)] * (1 if modelo else 0)
+            min(math.log10(i["vendas"] + 1) / 4, 1) * 35
+            + max(0, min(margem / 0.4, 1)) * 20
+            + {"alta": 35, "média": 18, "baixa": 0}[confianca(sim)] * (1 if modelo else 0)
             + (10 if modelo and modelo.get("venda_permitida") else 0)
             - (25 if marca else 0)
         )
