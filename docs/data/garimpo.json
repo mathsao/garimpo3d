@@ -1,0 +1,3213 @@
+{
+ "atualizado": "2026-12-20T00:55:10+00:00",
+ "termos": [
+  {
+   "termo": "luminária 3d",
+   "peca": {
+    "peso_g": 60,
+    "horas": 3.0,
+    "embalado_peso_g": 150,
+    "dimensoes_cm": [
+     15,
+     12,
+     8
+    ]
+   },
+   "custo_peca": 11.16,
+   "precos": {
+    "shopee": {
+     "sugerido": 37.9,
+     "minimo": 24.9,
+     "lucro_sugerido": {
+      "preco": 37.9,
+      "taxa": 12.08,
+      "imposto": 2.27,
+      "custo": 11.16,
+      "lucro": 9.89,
+      "margem": 0.2608
+     },
+     "kit2": 59.9,
+     "kit3": 94.9
+    },
+    "tiktok": {
+     "sugerido": 33.9,
+     "minimo": 22.9,
+     "lucro_sugerido": {
+      "preco": 33.9,
+      "taxa": 9.42,
+      "imposto": 2.03,
+      "custo": 11.16,
+      "lucro": 8.79,
+      "margem": 0.2592
+     },
+     "kit2": 54.9,
+     "kit3": 73.9
+    },
+    "mercadolivre": {
+     "sugerido": 35.9,
+     "minimo": 24.9,
+     "lucro_sugerido": {
+      "preco": 35.9,
+      "taxa": 10.96,
+      "imposto": 2.15,
+      "custo": 11.16,
+      "lucro": 9.13,
+      "margem": 0.2542
+     },
+     "kit2": 57.9,
+     "kit3": 76.9
+    }
+   },
+   "plataformas": {
+    "shopee": {
+     "anuncios": 40,
+     "preco_mediano": 46.24,
+     "preco_min": 15.69,
+     "preco_max": 85.29,
+     "vendas_total": 2946,
+     "concentracao_top3": 0.688,
+     "anuncios_com_venda": 36,
+     "top": [
+      {
+       "plataforma": "shopee",
+       "termo": "luminária 3d",
+       "id": "shopee-12",
+       "titulo": "Luminária 3D modelo 12",
+       "preco": 32.77,
+       "preco_max": 0,
+       "vendas": 688,
+       "avaliacao": 4.5,
+       "loja": "Loja G",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "luminária 3d",
+       "id": "shopee-4",
+       "titulo": "Luminária 3D modelo 4",
+       "preco": 77.61,
+       "preco_max": 0,
+       "vendas": 490,
+       "avaliacao": 4.5,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "luminária 3d",
+       "id": "shopee-31",
+       "titulo": "Luminária 3D modelo 31",
+       "preco": 34.3,
+       "preco_max": 0,
+       "vendas": 339,
+       "avaliacao": 4.6,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "luminária 3d",
+       "id": "shopee-7",
+       "titulo": "Luminária 3D modelo 7",
+       "preco": 61.12,
+       "preco_max": 0,
+       "vendas": 124,
+       "avaliacao": 4.2,
+       "loja": "Loja B",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "luminária 3d",
+       "id": "shopee-26",
+       "titulo": "Luminária 3D modelo 26",
+       "preco": 38.13,
+       "preco_max": 0,
+       "vendas": 119,
+       "avaliacao": 4.5,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "luminária 3d",
+       "id": "shopee-35",
+       "titulo": "Luminária 3D modelo 35",
+       "preco": 72.33,
+       "preco_max": 0,
+       "vendas": 93,
+       "avaliacao": 4.2,
+       "loja": "Loja C",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "luminária 3d",
+       "id": "shopee-30",
+       "titulo": "Luminária 3D modelo 30",
+       "preco": 39.74,
+       "preco_max": 0,
+       "vendas": 89,
+       "avaliacao": 4.5,
+       "loja": "Loja F",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "luminária 3d",
+       "id": "shopee-0",
+       "titulo": "Luminária 3D modelo 0",
+       "preco": 45.67,
+       "preco_max": 0,
+       "vendas": 67,
+       "avaliacao": 5.0,
+       "loja": "Loja G",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "luminária 3d",
+       "id": "shopee-6",
+       "titulo": "Luminária 3D modelo 6",
+       "preco": 35.67,
+       "preco_max": 0,
+       "vendas": 58,
+       "avaliacao": 4.1,
+       "loja": "Loja G",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "luminária 3d",
+       "id": "shopee-21",
+       "titulo": "Luminária 3D modelo 21",
+       "preco": 29.11,
+       "preco_max": 0,
+       "vendas": 58,
+       "avaliacao": 4.6,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      }
+     ],
+     "lucro_no_preco_mediano": {
+      "preco": 46.24,
+      "taxa": 13.75,
+      "imposto": 2.77,
+      "custo": 11.16,
+      "lucro": 16.06,
+      "margem": 0.3472
+     },
+     "nicho": {
+      "nota": 8.5,
+      "situacao": "disputado",
+      "partes": {
+       "procura": 10,
+       "concorrencia": 3.1,
+       "espaco": 9.0,
+       "margem": 9.9
+      }
+     }
+    },
+    "mercadolivre": {
+     "anuncios": 40,
+     "preco_mediano": 47.36,
+     "preco_min": 16.17,
+     "preco_max": 87.58,
+     "vendas_total": 2660,
+     "concentracao_top3": 0.689,
+     "anuncios_com_venda": 24,
+     "top": [
+      {
+       "plataforma": "mercadolivre",
+       "termo": "luminária 3d",
+       "id": "mercadolivre-25",
+       "titulo": "Luminária 3D modelo 25",
+       "preco": 69.36,
+       "preco_max": 0,
+       "vendas": 1210,
+       "avaliacao": 4.2,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "luminária 3d",
+       "id": "mercadolivre-36",
+       "titulo": "Luminária 3D modelo 36",
+       "preco": 66.13,
+       "preco_max": 0,
+       "vendas": 255,
+       "avaliacao": 4.5,
+       "loja": "Loja D",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "luminária 3d",
+       "id": "mercadolivre-32",
+       "titulo": "Luminária 3D modelo 32",
+       "preco": 25.21,
+       "preco_max": 0,
+       "vendas": 232,
+       "avaliacao": 4.2,
+       "loja": "Loja F",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "luminária 3d",
+       "id": "mercadolivre-12",
+       "titulo": "Luminária 3D modelo 12",
+       "preco": 77.6,
+       "preco_max": 0,
+       "vendas": 132,
+       "avaliacao": 4.3,
+       "loja": "Loja C",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "luminária 3d",
+       "id": "mercadolivre-14",
+       "titulo": "Luminária 3D modelo 14",
+       "preco": 19.03,
+       "preco_max": 0,
+       "vendas": 91,
+       "avaliacao": 4.3,
+       "loja": "Loja J",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "luminária 3d",
+       "id": "mercadolivre-31",
+       "titulo": "Luminária 3D modelo 31",
+       "preco": 48.02,
+       "preco_max": 0,
+       "vendas": 84,
+       "avaliacao": 4.7,
+       "loja": "Loja J",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "luminária 3d",
+       "id": "mercadolivre-39",
+       "titulo": "Luminária 3D modelo 39",
+       "preco": 64.4,
+       "preco_max": 0,
+       "vendas": 73,
+       "avaliacao": 4.1,
+       "loja": "Loja J",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "luminária 3d",
+       "id": "mercadolivre-15",
+       "titulo": "Luminária 3D modelo 15",
+       "preco": 86.61,
+       "preco_max": 0,
+       "vendas": 68,
+       "avaliacao": 4.0,
+       "loja": "Loja E",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "luminária 3d",
+       "id": "mercadolivre-7",
+       "titulo": "Luminária 3D modelo 7",
+       "preco": 32.23,
+       "preco_max": 0,
+       "vendas": 53,
+       "avaliacao": 4.6,
+       "loja": "Loja E",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "luminária 3d",
+       "id": "mercadolivre-17",
+       "titulo": "Luminária 3D modelo 17",
+       "preco": 47.39,
+       "preco_max": 0,
+       "vendas": 49,
+       "avaliacao": 4.1,
+       "loja": "Loja J",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      }
+     ],
+     "lucro_no_preco_mediano": {
+      "preco": 47.36,
+      "taxa": 12.33,
+      "imposto": 2.84,
+      "custo": 11.16,
+      "lucro": 18.53,
+      "margem": 0.3912
+     },
+     "nicho": {
+      "nota": 8.0,
+      "situacao": "disputado",
+      "partes": {
+       "procura": 10,
+       "concorrencia": 3.1,
+       "espaco": 6.0,
+       "margem": 10
+      }
+     }
+    }
+   },
+   "nota": 8.5,
+   "modelos": [
+    {
+     "id": 0,
+     "titulo": "Luminária 3D (modelo exemplo 0)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "Standard Digital File License",
+     "venda_permitida": false,
+     "downloads": 6666,
+     "impressoes": 2238,
+     "curtidas": 1047,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "luminária 3d"
+    },
+    {
+     "id": 1,
+     "titulo": "Luminária 3D (modelo exemplo 1)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "Standard Digital File License",
+     "venda_permitida": false,
+     "downloads": 702,
+     "impressoes": 3288,
+     "curtidas": 1993,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "luminária 3d"
+    },
+    {
+     "id": 2,
+     "titulo": "Luminária 3D (modelo exemplo 2)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-SA",
+     "venda_permitida": true,
+     "downloads": 8896,
+     "impressoes": 2482,
+     "curtidas": 1316,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "luminária 3d"
+    },
+    {
+     "id": 3,
+     "titulo": "Luminária 3D (modelo exemplo 3)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 1891,
+     "impressoes": 3199,
+     "curtidas": 518,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "luminária 3d"
+    },
+    {
+     "id": 4,
+     "titulo": "Luminária 3D (modelo exemplo 4)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-SA",
+     "venda_permitida": true,
+     "downloads": 2825,
+     "impressoes": 2700,
+     "curtidas": 1264,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "luminária 3d"
+    },
+    {
+     "id": 5,
+     "titulo": "Luminária 3D (modelo exemplo 5)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 6647,
+     "impressoes": 3132,
+     "curtidas": 689,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "luminária 3d"
+    },
+    {
+     "id": 6,
+     "titulo": "Luminária 3D (modelo exemplo 6)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "Standard Digital File License",
+     "venda_permitida": false,
+     "downloads": 1835,
+     "impressoes": 93,
+     "curtidas": 211,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "luminária 3d"
+    },
+    {
+     "id": 7,
+     "titulo": "Luminária 3D (modelo exemplo 7)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-SA",
+     "venda_permitida": true,
+     "downloads": 3737,
+     "impressoes": 2141,
+     "curtidas": 1539,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "luminária 3d"
+    },
+    {
+     "id": 8,
+     "titulo": "Luminária 3D (modelo exemplo 8)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC-SA",
+     "venda_permitida": false,
+     "downloads": 3721,
+     "impressoes": 1875,
+     "curtidas": 776,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "luminária 3d"
+    },
+    {
+     "id": 9,
+     "titulo": "Luminária 3D (modelo exemplo 9)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "Standard Digital File License",
+     "venda_permitida": false,
+     "downloads": 7686,
+     "impressoes": 3213,
+     "curtidas": 1401,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "luminária 3d"
+    }
+   ],
+   "tendencia_7d": null
+  },
+  {
+   "termo": "organizador de mesa 3d",
+   "peca": {
+    "peso_g": 60,
+    "horas": 3.0,
+    "embalado_peso_g": 150,
+    "dimensoes_cm": [
+     15,
+     12,
+     8
+    ]
+   },
+   "custo_peca": 11.16,
+   "precos": {
+    "shopee": {
+     "sugerido": 37.9,
+     "minimo": 24.9,
+     "lucro_sugerido": {
+      "preco": 37.9,
+      "taxa": 12.08,
+      "imposto": 2.27,
+      "custo": 11.16,
+      "lucro": 9.89,
+      "margem": 0.2608
+     },
+     "kit2": 59.9,
+     "kit3": 94.9
+    },
+    "tiktok": {
+     "sugerido": 33.9,
+     "minimo": 22.9,
+     "lucro_sugerido": {
+      "preco": 33.9,
+      "taxa": 9.42,
+      "imposto": 2.03,
+      "custo": 11.16,
+      "lucro": 8.79,
+      "margem": 0.2592
+     },
+     "kit2": 54.9,
+     "kit3": 73.9
+    },
+    "mercadolivre": {
+     "sugerido": 35.9,
+     "minimo": 24.9,
+     "lucro_sugerido": {
+      "preco": 35.9,
+      "taxa": 10.96,
+      "imposto": 2.15,
+      "custo": 11.16,
+      "lucro": 9.13,
+      "margem": 0.2542
+     },
+     "kit2": 57.9,
+     "kit3": 76.9
+    }
+   },
+   "plataformas": {
+    "shopee": {
+     "anuncios": 40,
+     "preco_mediano": 54.28,
+     "preco_min": 16.15,
+     "preco_max": 89.81,
+     "vendas_total": 11648,
+     "concentracao_top3": 0.921,
+     "anuncios_com_venda": 31,
+     "top": [
+      {
+       "plataforma": "shopee",
+       "termo": "organizador de mesa 3d",
+       "id": "shopee-25",
+       "titulo": "Organizador De Mesa 3D modelo 25",
+       "preco": 49.26,
+       "preco_max": 0,
+       "vendas": 9338,
+       "avaliacao": 4.9,
+       "loja": "Loja B",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "organizador de mesa 3d",
+       "id": "shopee-7",
+       "titulo": "Organizador De Mesa 3D modelo 7",
+       "preco": 84.96,
+       "preco_max": 0,
+       "vendas": 538,
+       "avaliacao": 4.2,
+       "loja": "Loja G",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "organizador de mesa 3d",
+       "id": "shopee-36",
+       "titulo": "Organizador De Mesa 3D modelo 36",
+       "preco": 79.51,
+       "preco_max": 0,
+       "vendas": 519,
+       "avaliacao": 5.0,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "organizador de mesa 3d",
+       "id": "shopee-18",
+       "titulo": "Organizador De Mesa 3D modelo 18",
+       "preco": 48.28,
+       "preco_max": 0,
+       "vendas": 140,
+       "avaliacao": 4.0,
+       "loja": "Loja A",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "organizador de mesa 3d",
+       "id": "shopee-15",
+       "titulo": "Organizador De Mesa 3D modelo 15",
+       "preco": 86.56,
+       "preco_max": 0,
+       "vendas": 123,
+       "avaliacao": 4.5,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "organizador de mesa 3d",
+       "id": "shopee-14",
+       "titulo": "Organizador De Mesa 3D modelo 14",
+       "preco": 63.74,
+       "preco_max": 0,
+       "vendas": 98,
+       "avaliacao": 4.9,
+       "loja": "Loja G",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "organizador de mesa 3d",
+       "id": "shopee-28",
+       "titulo": "Organizador De Mesa 3D modelo 28",
+       "preco": 83.3,
+       "preco_max": 0,
+       "vendas": 88,
+       "avaliacao": 4.9,
+       "loja": "Loja D",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "organizador de mesa 3d",
+       "id": "shopee-9",
+       "titulo": "Organizador De Mesa 3D modelo 9",
+       "preco": 43.96,
+       "preco_max": 0,
+       "vendas": 83,
+       "avaliacao": 5.0,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "organizador de mesa 3d",
+       "id": "shopee-5",
+       "titulo": "Organizador De Mesa 3D modelo 5",
+       "preco": 77.81,
+       "preco_max": 0,
+       "vendas": 49,
+       "avaliacao": 4.9,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "organizador de mesa 3d",
+       "id": "shopee-0",
+       "titulo": "Organizador De Mesa 3D modelo 0",
+       "preco": 23.51,
+       "preco_max": 0,
+       "vendas": 47,
+       "avaliacao": 4.2,
+       "loja": "Loja E",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      }
+     ],
+     "lucro_no_preco_mediano": {
+      "preco": 54.28,
+      "taxa": 15.36,
+      "imposto": 3.26,
+      "custo": 11.16,
+      "lucro": 22.0,
+      "margem": 0.4054
+     },
+     "nicho": {
+      "nota": 7.8,
+      "situacao": "dominado",
+      "partes": {
+       "procura": 10,
+       "concorrencia": 0.8,
+       "espaco": 7.8,
+       "margem": 10
+      }
+     }
+    },
+    "mercadolivre": {
+     "anuncios": 40,
+     "preco_mediano": 46.7,
+     "preco_min": 17.17,
+     "preco_max": 89.6,
+     "vendas_total": 2640,
+     "concentracao_top3": 0.677,
+     "anuncios_com_venda": 29,
+     "top": [
+      {
+       "plataforma": "mercadolivre",
+       "termo": "organizador de mesa 3d",
+       "id": "mercadolivre-34",
+       "titulo": "Organizador De Mesa 3D modelo 34",
+       "preco": 75.54,
+       "preco_max": 0,
+       "vendas": 426,
+       "avaliacao": 4.8,
+       "loja": "Loja J",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "organizador de mesa 3d",
+       "id": "mercadolivre-38",
+       "titulo": "Organizador De Mesa 3D modelo 38",
+       "preco": 20.22,
+       "preco_max": 0,
+       "vendas": 391,
+       "avaliacao": 4.1,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "organizador de mesa 3d",
+       "id": "mercadolivre-31",
+       "titulo": "Organizador De Mesa 3D modelo 31",
+       "preco": 80.11,
+       "preco_max": 0,
+       "vendas": 355,
+       "avaliacao": 4.6,
+       "loja": "Loja F",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "organizador de mesa 3d",
+       "id": "mercadolivre-3",
+       "titulo": "Organizador De Mesa 3D modelo 3",
+       "preco": 44.15,
+       "preco_max": 0,
+       "vendas": 240,
+       "avaliacao": 4.7,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "organizador de mesa 3d",
+       "id": "mercadolivre-5",
+       "titulo": "Organizador De Mesa 3D modelo 5",
+       "preco": 77.53,
+       "preco_max": 0,
+       "vendas": 205,
+       "avaliacao": 4.3,
+       "loja": "Loja F",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "organizador de mesa 3d",
+       "id": "mercadolivre-30",
+       "titulo": "Organizador De Mesa 3D modelo 30",
+       "preco": 65.25,
+       "preco_max": 0,
+       "vendas": 112,
+       "avaliacao": 4.9,
+       "loja": "Loja G",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "organizador de mesa 3d",
+       "id": "mercadolivre-18",
+       "titulo": "Organizador De Mesa 3D modelo 18",
+       "preco": 18.25,
+       "preco_max": 0,
+       "vendas": 107,
+       "avaliacao": 4.5,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "organizador de mesa 3d",
+       "id": "mercadolivre-8",
+       "titulo": "Organizador De Mesa 3D modelo 8",
+       "preco": 87.62,
+       "preco_max": 0,
+       "vendas": 85,
+       "avaliacao": 4.1,
+       "loja": "Loja D",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "organizador de mesa 3d",
+       "id": "mercadolivre-13",
+       "titulo": "Organizador De Mesa 3D modelo 13",
+       "preco": 89.06,
+       "preco_max": 0,
+       "vendas": 76,
+       "avaliacao": 4.1,
+       "loja": "Loja A",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "organizador de mesa 3d",
+       "id": "mercadolivre-14",
+       "titulo": "Organizador De Mesa 3D modelo 14",
+       "preco": 24.89,
+       "preco_max": 0,
+       "vendas": 72,
+       "avaliacao": 4.6,
+       "loja": "Loja A",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      }
+     ],
+     "lucro_no_preco_mediano": {
+      "preco": 46.7,
+      "taxa": 12.25,
+      "imposto": 2.8,
+      "custo": 11.16,
+      "lucro": 17.99,
+      "margem": 0.3852
+     },
+     "nicho": {
+      "nota": 8.2,
+      "situacao": "disputado",
+      "partes": {
+       "procura": 10,
+       "concorrencia": 3.2,
+       "espaco": 7.2,
+       "margem": 10
+      }
+     }
+    }
+   },
+   "nota": 8.2,
+   "modelos": [
+    {
+     "id": 0,
+     "titulo": "Organizador De Mesa 3D (modelo exemplo 0)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC-SA",
+     "venda_permitida": false,
+     "downloads": 1491,
+     "impressoes": 3668,
+     "curtidas": 117,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "organizador de mesa 3d"
+    },
+    {
+     "id": 1,
+     "titulo": "Organizador De Mesa 3D (modelo exemplo 1)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC",
+     "venda_permitida": false,
+     "downloads": 2679,
+     "impressoes": 3140,
+     "curtidas": 1275,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "organizador de mesa 3d"
+    },
+    {
+     "id": 2,
+     "titulo": "Organizador De Mesa 3D (modelo exemplo 2)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 1436,
+     "impressoes": 1164,
+     "curtidas": 917,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "organizador de mesa 3d"
+    },
+    {
+     "id": 3,
+     "titulo": "Organizador De Mesa 3D (modelo exemplo 3)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "Standard Digital File License",
+     "venda_permitida": false,
+     "downloads": 8057,
+     "impressoes": 2536,
+     "curtidas": 915,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "organizador de mesa 3d"
+    },
+    {
+     "id": 4,
+     "titulo": "Organizador De Mesa 3D (modelo exemplo 4)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "Standard Digital File License",
+     "venda_permitida": false,
+     "downloads": 4575,
+     "impressoes": 932,
+     "curtidas": 1556,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "organizador de mesa 3d"
+    },
+    {
+     "id": 5,
+     "titulo": "Organizador De Mesa 3D (modelo exemplo 5)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC-SA",
+     "venda_permitida": false,
+     "downloads": 1964,
+     "impressoes": 1463,
+     "curtidas": 890,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "organizador de mesa 3d"
+    },
+    {
+     "id": 6,
+     "titulo": "Organizador De Mesa 3D (modelo exemplo 6)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 4740,
+     "impressoes": 2827,
+     "curtidas": 1399,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "organizador de mesa 3d"
+    },
+    {
+     "id": 7,
+     "titulo": "Organizador De Mesa 3D (modelo exemplo 7)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC-SA",
+     "venda_permitida": false,
+     "downloads": 8072,
+     "impressoes": 2208,
+     "curtidas": 1376,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "organizador de mesa 3d"
+    },
+    {
+     "id": 8,
+     "titulo": "Organizador De Mesa 3D (modelo exemplo 8)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-SA",
+     "venda_permitida": true,
+     "downloads": 844,
+     "impressoes": 953,
+     "curtidas": 819,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "organizador de mesa 3d"
+    },
+    {
+     "id": 9,
+     "titulo": "Organizador De Mesa 3D (modelo exemplo 9)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC-SA",
+     "venda_permitida": false,
+     "downloads": 997,
+     "impressoes": 81,
+     "curtidas": 428,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "organizador de mesa 3d"
+    }
+   ],
+   "tendencia_7d": null
+  },
+  {
+   "termo": "suporte controle ps5 3d",
+   "peca": {
+    "peso_g": 60,
+    "horas": 3.0,
+    "embalado_peso_g": 150,
+    "dimensoes_cm": [
+     15,
+     12,
+     8
+    ]
+   },
+   "custo_peca": 11.16,
+   "precos": {
+    "shopee": {
+     "sugerido": 37.9,
+     "minimo": 24.9,
+     "lucro_sugerido": {
+      "preco": 37.9,
+      "taxa": 12.08,
+      "imposto": 2.27,
+      "custo": 11.16,
+      "lucro": 9.89,
+      "margem": 0.2608
+     },
+     "kit2": 59.9,
+     "kit3": 94.9
+    },
+    "tiktok": {
+     "sugerido": 33.9,
+     "minimo": 22.9,
+     "lucro_sugerido": {
+      "preco": 33.9,
+      "taxa": 9.42,
+      "imposto": 2.03,
+      "custo": 11.16,
+      "lucro": 8.79,
+      "margem": 0.2592
+     },
+     "kit2": 54.9,
+     "kit3": 73.9
+    },
+    "mercadolivre": {
+     "sugerido": 35.9,
+     "minimo": 24.9,
+     "lucro_sugerido": {
+      "preco": 35.9,
+      "taxa": 10.96,
+      "imposto": 2.15,
+      "custo": 11.16,
+      "lucro": 9.13,
+      "margem": 0.2542
+     },
+     "kit2": 57.9,
+     "kit3": 76.9
+    }
+   },
+   "plataformas": {
+    "shopee": {
+     "anuncios": 40,
+     "preco_mediano": 40.28,
+     "preco_min": 18.28,
+     "preco_max": 88.83,
+     "vendas_total": 1901,
+     "concentracao_top3": 0.605,
+     "anuncios_com_venda": 31,
+     "top": [
+      {
+       "plataforma": "shopee",
+       "termo": "suporte controle ps5 3d",
+       "id": "shopee-5",
+       "titulo": "Suporte Controle Ps5 3D modelo 5",
+       "preco": 36.71,
+       "preco_max": 0,
+       "vendas": 336,
+       "avaliacao": 4.2,
+       "loja": "Loja J",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte controle ps5 3d",
+       "id": "shopee-18",
+       "titulo": "Suporte Controle Ps5 3D modelo 18",
+       "preco": 43.84,
+       "preco_max": 0,
+       "vendas": 261,
+       "avaliacao": 4.7,
+       "loja": "Loja A",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte controle ps5 3d",
+       "id": "shopee-37",
+       "titulo": "Suporte Controle Ps5 3D modelo 37",
+       "preco": 87.42,
+       "preco_max": 0,
+       "vendas": 140,
+       "avaliacao": 4.2,
+       "loja": "Loja J",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte controle ps5 3d",
+       "id": "shopee-17",
+       "titulo": "Suporte Controle Ps5 3D modelo 17",
+       "preco": 20.75,
+       "preco_max": 0,
+       "vendas": 100,
+       "avaliacao": 4.6,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte controle ps5 3d",
+       "id": "shopee-34",
+       "titulo": "Suporte Controle Ps5 3D modelo 34",
+       "preco": 77.35,
+       "preco_max": 0,
+       "vendas": 79,
+       "avaliacao": 4.2,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte controle ps5 3d",
+       "id": "shopee-28",
+       "titulo": "Suporte Controle Ps5 3D modelo 28",
+       "preco": 38.22,
+       "preco_max": 0,
+       "vendas": 73,
+       "avaliacao": 4.8,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte controle ps5 3d",
+       "id": "shopee-32",
+       "titulo": "Suporte Controle Ps5 3D modelo 32",
+       "preco": 53.08,
+       "preco_max": 0,
+       "vendas": 61,
+       "avaliacao": 4.5,
+       "loja": "Loja F",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte controle ps5 3d",
+       "id": "shopee-35",
+       "titulo": "Suporte Controle Ps5 3D modelo 35",
+       "preco": 18.28,
+       "preco_max": 0,
+       "vendas": 57,
+       "avaliacao": 5.0,
+       "loja": "Loja J",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte controle ps5 3d",
+       "id": "shopee-2",
+       "titulo": "Suporte Controle Ps5 3D modelo 2",
+       "preco": 28.18,
+       "preco_max": 0,
+       "vendas": 55,
+       "avaliacao": 4.5,
+       "loja": "Loja F",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte controle ps5 3d",
+       "id": "shopee-27",
+       "titulo": "Suporte Controle Ps5 3D modelo 27",
+       "preco": 38.27,
+       "preco_max": 0,
+       "vendas": 49,
+       "avaliacao": 4.1,
+       "loja": "Loja B",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      }
+     ],
+     "lucro_no_preco_mediano": {
+      "preco": 40.28,
+      "taxa": 12.56,
+      "imposto": 2.42,
+      "custo": 11.16,
+      "lucro": 11.64,
+      "margem": 0.2891
+     },
+     "nicho": {
+      "nota": 7.8,
+      "situacao": "disputado",
+      "partes": {
+       "procura": 9.5,
+       "concorrencia": 4.0,
+       "espaco": 7.8,
+       "margem": 8.3
+      }
+     }
+    },
+    "mercadolivre": {
+     "anuncios": 40,
+     "preco_mediano": 51.77,
+     "preco_min": 17.77,
+     "preco_max": 88.56,
+     "vendas_total": 1196,
+     "concentracao_top3": 0.557,
+     "anuncios_com_venda": 28,
+     "top": [
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte controle ps5 3d",
+       "id": "mercadolivre-15",
+       "titulo": "Suporte Controle Ps5 3D modelo 15",
+       "preco": 54.26,
+       "preco_max": 0,
+       "vendas": 257,
+       "avaliacao": 4.5,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte controle ps5 3d",
+       "id": "mercadolivre-7",
+       "titulo": "Suporte Controle Ps5 3D modelo 7",
+       "preco": 83.8,
+       "preco_max": 0,
+       "vendas": 88,
+       "avaliacao": 4.8,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte controle ps5 3d",
+       "id": "mercadolivre-26",
+       "titulo": "Suporte Controle Ps5 3D modelo 26",
+       "preco": 66.91,
+       "preco_max": 0,
+       "vendas": 75,
+       "avaliacao": 4.3,
+       "loja": "Loja B",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte controle ps5 3d",
+       "id": "mercadolivre-6",
+       "titulo": "Suporte Controle Ps5 3D modelo 6",
+       "preco": 77.94,
+       "preco_max": 0,
+       "vendas": 73,
+       "avaliacao": 4.1,
+       "loja": "Loja E",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte controle ps5 3d",
+       "id": "mercadolivre-39",
+       "titulo": "Suporte Controle Ps5 3D modelo 39",
+       "preco": 31.09,
+       "preco_max": 0,
+       "vendas": 53,
+       "avaliacao": 5.0,
+       "loja": "Loja D",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte controle ps5 3d",
+       "id": "mercadolivre-32",
+       "titulo": "Suporte Controle Ps5 3D modelo 32",
+       "preco": 42.25,
+       "preco_max": 0,
+       "vendas": 51,
+       "avaliacao": 5.0,
+       "loja": "Loja C",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte controle ps5 3d",
+       "id": "mercadolivre-13",
+       "titulo": "Suporte Controle Ps5 3D modelo 13",
+       "preco": 55.2,
+       "preco_max": 0,
+       "vendas": 40,
+       "avaliacao": 4.7,
+       "loja": "Loja E",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte controle ps5 3d",
+       "id": "mercadolivre-16",
+       "titulo": "Suporte Controle Ps5 3D modelo 16",
+       "preco": 56.56,
+       "preco_max": 0,
+       "vendas": 33,
+       "avaliacao": 4.6,
+       "loja": "Loja F",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte controle ps5 3d",
+       "id": "mercadolivre-33",
+       "titulo": "Suporte Controle Ps5 3D modelo 33",
+       "preco": 78.65,
+       "preco_max": 0,
+       "vendas": 32,
+       "avaliacao": 4.1,
+       "loja": "Loja D",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte controle ps5 3d",
+       "id": "mercadolivre-4",
+       "titulo": "Suporte Controle Ps5 3D modelo 4",
+       "preco": 81.35,
+       "preco_max": 0,
+       "vendas": 31,
+       "avaliacao": 4.4,
+       "loja": "Loja F",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      }
+     ],
+     "lucro_no_preco_mediano": {
+      "preco": 51.77,
+      "taxa": 13.96,
+      "imposto": 3.11,
+      "custo": 11.16,
+      "lucro": 21.04,
+      "margem": 0.4065
+     },
+     "nicho": {
+      "nota": 7.0,
+      "situacao": "disputado",
+      "partes": {
+       "procura": 6.0,
+       "concorrencia": 4.4,
+       "espaco": 7.0,
+       "margem": 10
+      }
+     }
+    }
+   },
+   "nota": 7.8,
+   "modelos": [
+    {
+     "id": 0,
+     "titulo": "Suporte Controle Ps5 3D (modelo exemplo 0)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 2323,
+     "impressoes": 3543,
+     "curtidas": 161,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte controle ps5 3d"
+    },
+    {
+     "id": 1,
+     "titulo": "Suporte Controle Ps5 3D (modelo exemplo 1)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "Standard Digital File License",
+     "venda_permitida": false,
+     "downloads": 2928,
+     "impressoes": 3730,
+     "curtidas": 1470,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte controle ps5 3d"
+    },
+    {
+     "id": 2,
+     "titulo": "Suporte Controle Ps5 3D (modelo exemplo 2)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "Standard Digital File License",
+     "venda_permitida": false,
+     "downloads": 1538,
+     "impressoes": 3369,
+     "curtidas": 1406,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte controle ps5 3d"
+    },
+    {
+     "id": 3,
+     "titulo": "Suporte Controle Ps5 3D (modelo exemplo 3)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-SA",
+     "venda_permitida": true,
+     "downloads": 5792,
+     "impressoes": 2956,
+     "curtidas": 142,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte controle ps5 3d"
+    },
+    {
+     "id": 4,
+     "titulo": "Suporte Controle Ps5 3D (modelo exemplo 4)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC-SA",
+     "venda_permitida": false,
+     "downloads": 8982,
+     "impressoes": 1239,
+     "curtidas": 1835,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte controle ps5 3d"
+    },
+    {
+     "id": 5,
+     "titulo": "Suporte Controle Ps5 3D (modelo exemplo 5)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-SA",
+     "venda_permitida": true,
+     "downloads": 2680,
+     "impressoes": 2965,
+     "curtidas": 1463,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte controle ps5 3d"
+    },
+    {
+     "id": 6,
+     "titulo": "Suporte Controle Ps5 3D (modelo exemplo 6)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC",
+     "venda_permitida": false,
+     "downloads": 6022,
+     "impressoes": 2133,
+     "curtidas": 469,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte controle ps5 3d"
+    },
+    {
+     "id": 7,
+     "titulo": "Suporte Controle Ps5 3D (modelo exemplo 7)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 3392,
+     "impressoes": 3294,
+     "curtidas": 294,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte controle ps5 3d"
+    },
+    {
+     "id": 8,
+     "titulo": "Suporte Controle Ps5 3D (modelo exemplo 8)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC",
+     "venda_permitida": false,
+     "downloads": 8194,
+     "impressoes": 157,
+     "curtidas": 749,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte controle ps5 3d"
+    },
+    {
+     "id": 9,
+     "titulo": "Suporte Controle Ps5 3D (modelo exemplo 9)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC-SA",
+     "venda_permitida": false,
+     "downloads": 6144,
+     "impressoes": 1964,
+     "curtidas": 1655,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte controle ps5 3d"
+    }
+   ],
+   "tendencia_7d": null
+  },
+  {
+   "termo": "suporte headset impressão 3d",
+   "peca": {
+    "peso_g": 60,
+    "horas": 3.0,
+    "embalado_peso_g": 150,
+    "dimensoes_cm": [
+     15,
+     12,
+     8
+    ]
+   },
+   "custo_peca": 11.16,
+   "precos": {
+    "shopee": {
+     "sugerido": 37.9,
+     "minimo": 24.9,
+     "lucro_sugerido": {
+      "preco": 37.9,
+      "taxa": 12.08,
+      "imposto": 2.27,
+      "custo": 11.16,
+      "lucro": 9.89,
+      "margem": 0.2608
+     },
+     "kit2": 59.9,
+     "kit3": 94.9
+    },
+    "tiktok": {
+     "sugerido": 33.9,
+     "minimo": 22.9,
+     "lucro_sugerido": {
+      "preco": 33.9,
+      "taxa": 9.42,
+      "imposto": 2.03,
+      "custo": 11.16,
+      "lucro": 8.79,
+      "margem": 0.2592
+     },
+     "kit2": 54.9,
+     "kit3": 73.9
+    },
+    "mercadolivre": {
+     "sugerido": 35.9,
+     "minimo": 24.9,
+     "lucro_sugerido": {
+      "preco": 35.9,
+      "taxa": 10.96,
+      "imposto": 2.15,
+      "custo": 11.16,
+      "lucro": 9.13,
+      "margem": 0.2542
+     },
+     "kit2": 57.9,
+     "kit3": 76.9
+    }
+   },
+   "plataformas": {
+    "shopee": {
+     "anuncios": 40,
+     "preco_mediano": 59.94,
+     "preco_min": 16.46,
+     "preco_max": 89.8,
+     "vendas_total": 1300,
+     "concentracao_top3": 0.612,
+     "anuncios_com_venda": 24,
+     "top": [
+      {
+       "plataforma": "shopee",
+       "termo": "suporte headset impressão 3d",
+       "id": "shopee-27",
+       "titulo": "Suporte Headset Impressão 3D modelo 27",
+       "preco": 86.51,
+       "preco_max": 0,
+       "vendas": 161,
+       "avaliacao": 4.6,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte headset impressão 3d",
+       "id": "shopee-18",
+       "titulo": "Suporte Headset Impressão 3D modelo 18",
+       "preco": 34.71,
+       "preco_max": 0,
+       "vendas": 133,
+       "avaliacao": 4.4,
+       "loja": "Loja D",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte headset impressão 3d",
+       "id": "shopee-28",
+       "titulo": "Suporte Headset Impressão 3D modelo 28",
+       "preco": 16.46,
+       "preco_max": 0,
+       "vendas": 116,
+       "avaliacao": 4.8,
+       "loja": "Loja E",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte headset impressão 3d",
+       "id": "shopee-24",
+       "titulo": "Suporte Headset Impressão 3D modelo 24",
+       "preco": 49.03,
+       "preco_max": 0,
+       "vendas": 113,
+       "avaliacao": 4.3,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte headset impressão 3d",
+       "id": "shopee-10",
+       "titulo": "Suporte Headset Impressão 3D modelo 10",
+       "preco": 88.89,
+       "preco_max": 0,
+       "vendas": 107,
+       "avaliacao": 4.4,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte headset impressão 3d",
+       "id": "shopee-4",
+       "titulo": "Suporte Headset Impressão 3D modelo 4",
+       "preco": 31.53,
+       "preco_max": 0,
+       "vendas": 79,
+       "avaliacao": 4.0,
+       "loja": "Loja C",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte headset impressão 3d",
+       "id": "shopee-14",
+       "titulo": "Suporte Headset Impressão 3D modelo 14",
+       "preco": 31.47,
+       "preco_max": 0,
+       "vendas": 67,
+       "avaliacao": 4.1,
+       "loja": "Loja A",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte headset impressão 3d",
+       "id": "shopee-3",
+       "titulo": "Suporte Headset Impressão 3D modelo 3",
+       "preco": 60.15,
+       "preco_max": 0,
+       "vendas": 57,
+       "avaliacao": 4.7,
+       "loja": "Loja G",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte headset impressão 3d",
+       "id": "shopee-33",
+       "titulo": "Suporte Headset Impressão 3D modelo 33",
+       "preco": 68.47,
+       "preco_max": 0,
+       "vendas": 50,
+       "avaliacao": 4.4,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "suporte headset impressão 3d",
+       "id": "shopee-16",
+       "titulo": "Suporte Headset Impressão 3D modelo 16",
+       "preco": 80.73,
+       "preco_max": 0,
+       "vendas": 48,
+       "avaliacao": 4.4,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      }
+     ],
+     "lucro_no_preco_mediano": {
+      "preco": 59.94,
+      "taxa": 16.49,
+      "imposto": 3.6,
+      "custo": 11.16,
+      "lucro": 26.19,
+      "margem": 0.437
+     },
+     "nicho": {
+      "nota": 7.0,
+      "situacao": "disputado",
+      "partes": {
+       "procura": 6.5,
+       "concorrencia": 3.9,
+       "espaco": 6.0,
+       "margem": 10
+      }
+     }
+    },
+    "mercadolivre": {
+     "anuncios": 40,
+     "preco_mediano": 47.56,
+     "preco_min": 15.59,
+     "preco_max": 89.88,
+     "vendas_total": 1455,
+     "concentracao_top3": 0.508,
+     "anuncios_com_venda": 31,
+     "top": [
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte headset impressão 3d",
+       "id": "mercadolivre-16",
+       "titulo": "Suporte Headset Impressão 3D modelo 16",
+       "preco": 49.29,
+       "preco_max": 0,
+       "vendas": 196,
+       "avaliacao": 4.0,
+       "loja": "Loja J",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte headset impressão 3d",
+       "id": "mercadolivre-28",
+       "titulo": "Suporte Headset Impressão 3D modelo 28",
+       "preco": 18.14,
+       "preco_max": 0,
+       "vendas": 190,
+       "avaliacao": 5.0,
+       "loja": "Loja A",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte headset impressão 3d",
+       "id": "mercadolivre-30",
+       "titulo": "Suporte Headset Impressão 3D modelo 30",
+       "preco": 41.53,
+       "preco_max": 0,
+       "vendas": 112,
+       "avaliacao": 5.0,
+       "loja": "Loja C",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte headset impressão 3d",
+       "id": "mercadolivre-2",
+       "titulo": "Suporte Headset Impressão 3D modelo 2",
+       "preco": 19.55,
+       "preco_max": 0,
+       "vendas": 76,
+       "avaliacao": 4.1,
+       "loja": "Loja D",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte headset impressão 3d",
+       "id": "mercadolivre-10",
+       "titulo": "Suporte Headset Impressão 3D modelo 10",
+       "preco": 58.44,
+       "preco_max": 0,
+       "vendas": 63,
+       "avaliacao": 4.1,
+       "loja": "Loja J",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte headset impressão 3d",
+       "id": "mercadolivre-21",
+       "titulo": "Suporte Headset Impressão 3D modelo 21",
+       "preco": 34.83,
+       "preco_max": 0,
+       "vendas": 61,
+       "avaliacao": 4.2,
+       "loja": "Loja E",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte headset impressão 3d",
+       "id": "mercadolivre-19",
+       "titulo": "Suporte Headset Impressão 3D modelo 19",
+       "preco": 26.83,
+       "preco_max": 0,
+       "vendas": 55,
+       "avaliacao": 4.6,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte headset impressão 3d",
+       "id": "mercadolivre-33",
+       "titulo": "Suporte Headset Impressão 3D modelo 33",
+       "preco": 73.68,
+       "preco_max": 0,
+       "vendas": 50,
+       "avaliacao": 4.7,
+       "loja": "Loja D",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte headset impressão 3d",
+       "id": "mercadolivre-14",
+       "titulo": "Suporte Headset Impressão 3D modelo 14",
+       "preco": 61.45,
+       "preco_max": 0,
+       "vendas": 41,
+       "avaliacao": 4.5,
+       "loja": "Loja E",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "suporte headset impressão 3d",
+       "id": "mercadolivre-27",
+       "titulo": "Suporte Headset Impressão 3D modelo 27",
+       "preco": 55.92,
+       "preco_max": 0,
+       "vendas": 41,
+       "avaliacao": 4.1,
+       "loja": "Loja C",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      }
+     ],
+     "lucro_no_preco_mediano": {
+      "preco": 47.56,
+      "taxa": 12.36,
+      "imposto": 2.85,
+      "custo": 11.16,
+      "lucro": 18.69,
+      "margem": 0.3929
+     },
+     "nicho": {
+      "nota": 7.7,
+      "situacao": "disputado",
+      "partes": {
+       "procura": 7.3,
+       "concorrencia": 4.9,
+       "espaco": 7.8,
+       "margem": 10
+      }
+     }
+    }
+   },
+   "nota": 7.7,
+   "modelos": [
+    {
+     "id": 0,
+     "titulo": "Suporte Headset Impressão 3D (modelo exemplo 0)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-SA",
+     "venda_permitida": true,
+     "downloads": 5239,
+     "impressoes": 1837,
+     "curtidas": 1251,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte headset impressão 3d"
+    },
+    {
+     "id": 1,
+     "titulo": "Suporte Headset Impressão 3D (modelo exemplo 1)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC-SA",
+     "venda_permitida": false,
+     "downloads": 1994,
+     "impressoes": 1627,
+     "curtidas": 1852,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte headset impressão 3d"
+    },
+    {
+     "id": 2,
+     "titulo": "Suporte Headset Impressão 3D (modelo exemplo 2)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC-SA",
+     "venda_permitida": false,
+     "downloads": 3214,
+     "impressoes": 1093,
+     "curtidas": 100,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte headset impressão 3d"
+    },
+    {
+     "id": 3,
+     "titulo": "Suporte Headset Impressão 3D (modelo exemplo 3)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "Standard Digital File License",
+     "venda_permitida": false,
+     "downloads": 127,
+     "impressoes": 2179,
+     "curtidas": 1905,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte headset impressão 3d"
+    },
+    {
+     "id": 4,
+     "titulo": "Suporte Headset Impressão 3D (modelo exemplo 4)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC-SA",
+     "venda_permitida": false,
+     "downloads": 3328,
+     "impressoes": 1541,
+     "curtidas": 893,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte headset impressão 3d"
+    },
+    {
+     "id": 5,
+     "titulo": "Suporte Headset Impressão 3D (modelo exemplo 5)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 5509,
+     "impressoes": 2602,
+     "curtidas": 652,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte headset impressão 3d"
+    },
+    {
+     "id": 6,
+     "titulo": "Suporte Headset Impressão 3D (modelo exemplo 6)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 5020,
+     "impressoes": 2127,
+     "curtidas": 643,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte headset impressão 3d"
+    },
+    {
+     "id": 7,
+     "titulo": "Suporte Headset Impressão 3D (modelo exemplo 7)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "Standard Digital File License",
+     "venda_permitida": false,
+     "downloads": 5444,
+     "impressoes": 1698,
+     "curtidas": 1437,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte headset impressão 3d"
+    },
+    {
+     "id": 8,
+     "titulo": "Suporte Headset Impressão 3D (modelo exemplo 8)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-SA",
+     "venda_permitida": true,
+     "downloads": 2185,
+     "impressoes": 835,
+     "curtidas": 871,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte headset impressão 3d"
+    },
+    {
+     "id": 9,
+     "titulo": "Suporte Headset Impressão 3D (modelo exemplo 9)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "Standard Digital File License",
+     "venda_permitida": false,
+     "downloads": 2951,
+     "impressoes": 2571,
+     "curtidas": 1175,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "suporte headset impressão 3d"
+    }
+   ],
+   "tendencia_7d": null
+  },
+  {
+   "termo": "chaveiro personalizado 3d",
+   "peca": {
+    "peso_g": 8,
+    "horas": 0.5,
+    "embalado_peso_g": 40,
+    "dimensoes_cm": [
+     10,
+     8,
+     2
+    ]
+   },
+   "custo_peca": 1.62,
+   "precos": {
+    "shopee": {
+     "sugerido": 17.9,
+     "minimo": 11.9,
+     "lucro_sugerido": {
+      "preco": 17.9,
+      "taxa": 8.08,
+      "imposto": 1.07,
+      "custo": 1.62,
+      "lucro": 4.63,
+      "margem": 0.2584
+     },
+     "kit2": 20.9,
+     "kit3": 24.9
+    },
+    "tiktok": {
+     "sugerido": 15.9,
+     "minimo": 10.9,
+     "lucro_sugerido": {
+      "preco": 15.9,
+      "taxa": 6.54,
+      "imposto": 0.95,
+      "custo": 1.62,
+      "lucro": 4.29,
+      "margem": 0.2696
+     },
+     "kit2": 18.9,
+     "kit3": 21.9
+    },
+    "mercadolivre": {
+     "sugerido": 18.9,
+     "minimo": 12.9,
+     "lucro_sugerido": {
+      "preco": 18.9,
+      "taxa": 8.52,
+      "imposto": 1.13,
+      "custo": 1.62,
+      "lucro": 5.13,
+      "margem": 0.2712
+     },
+     "kit2": 21.9,
+     "kit3": 24.9
+    }
+   },
+   "plataformas": {
+    "shopee": {
+     "anuncios": 40,
+     "preco_mediano": 52.77,
+     "preco_min": 18.41,
+     "preco_max": 88.73,
+     "vendas_total": 1529,
+     "concentracao_top3": 0.659,
+     "anuncios_com_venda": 29,
+     "top": [
+      {
+       "plataforma": "shopee",
+       "termo": "chaveiro personalizado 3d",
+       "id": "shopee-16",
+       "titulo": "Chaveiro Personalizado 3D modelo 16",
+       "preco": 70.06,
+       "preco_max": 0,
+       "vendas": 438,
+       "avaliacao": 4.1,
+       "loja": "Loja F",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "chaveiro personalizado 3d",
+       "id": "shopee-5",
+       "titulo": "Chaveiro Personalizado 3D modelo 5",
+       "preco": 52.71,
+       "preco_max": 0,
+       "vendas": 88,
+       "avaliacao": 4.5,
+       "loja": "Loja E",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "chaveiro personalizado 3d",
+       "id": "shopee-38",
+       "titulo": "Chaveiro Personalizado 3D modelo 38",
+       "preco": 73.1,
+       "preco_max": 0,
+       "vendas": 84,
+       "avaliacao": 4.2,
+       "loja": "Loja J",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "chaveiro personalizado 3d",
+       "id": "shopee-25",
+       "titulo": "Chaveiro Personalizado 3D modelo 25",
+       "preco": 81.18,
+       "preco_max": 0,
+       "vendas": 66,
+       "avaliacao": 4.4,
+       "loja": "Loja G",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "chaveiro personalizado 3d",
+       "id": "shopee-35",
+       "titulo": "Chaveiro Personalizado 3D modelo 35",
+       "preco": 58.78,
+       "preco_max": 0,
+       "vendas": 58,
+       "avaliacao": 4.7,
+       "loja": "Loja A",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "chaveiro personalizado 3d",
+       "id": "shopee-1",
+       "titulo": "Chaveiro Personalizado 3D modelo 1",
+       "preco": 38.2,
+       "preco_max": 0,
+       "vendas": 57,
+       "avaliacao": 4.5,
+       "loja": "Loja G",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "chaveiro personalizado 3d",
+       "id": "shopee-20",
+       "titulo": "Chaveiro Personalizado 3D modelo 20",
+       "preco": 76.01,
+       "preco_max": 0,
+       "vendas": 57,
+       "avaliacao": 4.2,
+       "loja": "Loja C",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "chaveiro personalizado 3d",
+       "id": "shopee-6",
+       "titulo": "Chaveiro Personalizado 3D modelo 6",
+       "preco": 27.35,
+       "preco_max": 0,
+       "vendas": 56,
+       "avaliacao": 4.3,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "chaveiro personalizado 3d",
+       "id": "shopee-8",
+       "titulo": "Chaveiro Personalizado 3D modelo 8",
+       "preco": 35.58,
+       "preco_max": 0,
+       "vendas": 44,
+       "avaliacao": 4.1,
+       "loja": "Loja C",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "chaveiro personalizado 3d",
+       "id": "shopee-37",
+       "titulo": "Chaveiro Personalizado 3D modelo 37",
+       "preco": 58.32,
+       "preco_max": 0,
+       "vendas": 41,
+       "avaliacao": 4.2,
+       "loja": "Loja J",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      }
+     ],
+     "lucro_no_preco_mediano": {
+      "preco": 52.77,
+      "taxa": 15.05,
+      "imposto": 3.17,
+      "custo": 1.62,
+      "lucro": 30.43,
+      "margem": 0.5767
+     },
+     "nicho": {
+      "nota": 7.4,
+      "situacao": "disputado",
+      "partes": {
+       "procura": 7.6,
+       "concorrencia": 3.4,
+       "espaco": 7.2,
+       "margem": 10
+      }
+     }
+    },
+    "mercadolivre": {
+     "anuncios": 40,
+     "preco_mediano": 64.47,
+     "preco_min": 16.06,
+     "preco_max": 86.65,
+     "vendas_total": 6374,
+     "concentracao_top3": 0.906,
+     "anuncios_com_venda": 24,
+     "top": [
+      {
+       "plataforma": "mercadolivre",
+       "termo": "chaveiro personalizado 3d",
+       "id": "mercadolivre-2",
+       "titulo": "Chaveiro Personalizado 3D modelo 2",
+       "preco": 53.9,
+       "preco_max": 0,
+       "vendas": 3742,
+       "avaliacao": 4.5,
+       "loja": "Loja G",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "chaveiro personalizado 3d",
+       "id": "mercadolivre-35",
+       "titulo": "Chaveiro Personalizado 3D modelo 35",
+       "preco": 50.86,
+       "preco_max": 0,
+       "vendas": 847,
+       "avaliacao": 4.4,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "chaveiro personalizado 3d",
+       "id": "mercadolivre-6",
+       "titulo": "Chaveiro Personalizado 3D modelo 6",
+       "preco": 37.39,
+       "preco_max": 0,
+       "vendas": 575,
+       "avaliacao": 4.8,
+       "loja": "Loja D",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "chaveiro personalizado 3d",
+       "id": "mercadolivre-27",
+       "titulo": "Chaveiro Personalizado 3D modelo 27",
+       "preco": 28.16,
+       "preco_max": 0,
+       "vendas": 132,
+       "avaliacao": 4.8,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "chaveiro personalizado 3d",
+       "id": "mercadolivre-33",
+       "titulo": "Chaveiro Personalizado 3D modelo 33",
+       "preco": 66.46,
+       "preco_max": 0,
+       "vendas": 123,
+       "avaliacao": 4.8,
+       "loja": "Loja B",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "chaveiro personalizado 3d",
+       "id": "mercadolivre-16",
+       "titulo": "Chaveiro Personalizado 3D modelo 16",
+       "preco": 45.52,
+       "preco_max": 0,
+       "vendas": 115,
+       "avaliacao": 4.5,
+       "loja": "Loja D",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "chaveiro personalizado 3d",
+       "id": "mercadolivre-4",
+       "titulo": "Chaveiro Personalizado 3D modelo 4",
+       "preco": 55.97,
+       "preco_max": 0,
+       "vendas": 107,
+       "avaliacao": 4.7,
+       "loja": "Loja E",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "chaveiro personalizado 3d",
+       "id": "mercadolivre-24",
+       "titulo": "Chaveiro Personalizado 3D modelo 24",
+       "preco": 52.04,
+       "preco_max": 0,
+       "vendas": 97,
+       "avaliacao": 4.5,
+       "loja": "Loja D",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "chaveiro personalizado 3d",
+       "id": "mercadolivre-9",
+       "titulo": "Chaveiro Personalizado 3D modelo 9",
+       "preco": 76.38,
+       "preco_max": 0,
+       "vendas": 77,
+       "avaliacao": 4.3,
+       "loja": "Loja E",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "chaveiro personalizado 3d",
+       "id": "mercadolivre-36",
+       "titulo": "Chaveiro Personalizado 3D modelo 36",
+       "preco": 83.46,
+       "preco_max": 0,
+       "vendas": 77,
+       "avaliacao": 4.8,
+       "loja": "Loja D",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      }
+     ],
+     "lucro_no_preco_mediano": {
+      "preco": 64.47,
+      "taxa": 15.49,
+      "imposto": 3.87,
+      "custo": 1.62,
+      "lucro": 40.99,
+      "margem": 0.6358
+     },
+     "nicho": {
+      "nota": 7.6,
+      "situacao": "dominado",
+      "partes": {
+       "procura": 10,
+       "concorrencia": 0.9,
+       "espaco": 6.0,
+       "margem": 10
+      }
+     }
+    }
+   },
+   "nota": 7.6,
+   "modelos": [
+    {
+     "id": 0,
+     "titulo": "Chaveiro Personalizado 3D (modelo exemplo 0)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-SA",
+     "venda_permitida": true,
+     "downloads": 8625,
+     "impressoes": 1859,
+     "curtidas": 248,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "chaveiro personalizado 3d"
+    },
+    {
+     "id": 1,
+     "titulo": "Chaveiro Personalizado 3D (modelo exemplo 1)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC",
+     "venda_permitida": false,
+     "downloads": 8108,
+     "impressoes": 422,
+     "curtidas": 1850,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "chaveiro personalizado 3d"
+    },
+    {
+     "id": 2,
+     "titulo": "Chaveiro Personalizado 3D (modelo exemplo 2)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC-SA",
+     "venda_permitida": false,
+     "downloads": 7398,
+     "impressoes": 3362,
+     "curtidas": 123,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "chaveiro personalizado 3d"
+    },
+    {
+     "id": 3,
+     "titulo": "Chaveiro Personalizado 3D (modelo exemplo 3)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "Standard Digital File License",
+     "venda_permitida": false,
+     "downloads": 2261,
+     "impressoes": 2152,
+     "curtidas": 860,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "chaveiro personalizado 3d"
+    },
+    {
+     "id": 4,
+     "titulo": "Chaveiro Personalizado 3D (modelo exemplo 4)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "Standard Digital File License",
+     "venda_permitida": false,
+     "downloads": 1045,
+     "impressoes": 2338,
+     "curtidas": 956,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "chaveiro personalizado 3d"
+    },
+    {
+     "id": 5,
+     "titulo": "Chaveiro Personalizado 3D (modelo exemplo 5)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-SA",
+     "venda_permitida": true,
+     "downloads": 456,
+     "impressoes": 1671,
+     "curtidas": 531,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "chaveiro personalizado 3d"
+    },
+    {
+     "id": 6,
+     "titulo": "Chaveiro Personalizado 3D (modelo exemplo 6)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 3670,
+     "impressoes": 2418,
+     "curtidas": 159,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "chaveiro personalizado 3d"
+    },
+    {
+     "id": 7,
+     "titulo": "Chaveiro Personalizado 3D (modelo exemplo 7)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 7041,
+     "impressoes": 1461,
+     "curtidas": 1444,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "chaveiro personalizado 3d"
+    },
+    {
+     "id": 8,
+     "titulo": "Chaveiro Personalizado 3D (modelo exemplo 8)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 8966,
+     "impressoes": 296,
+     "curtidas": 1924,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "chaveiro personalizado 3d"
+    },
+    {
+     "id": 9,
+     "titulo": "Chaveiro Personalizado 3D (modelo exemplo 9)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 7834,
+     "impressoes": 179,
+     "curtidas": 597,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "chaveiro personalizado 3d"
+    }
+   ],
+   "tendencia_7d": null
+  },
+  {
+   "termo": "vaso impressão 3d",
+   "peca": {
+    "peso_g": 120,
+    "horas": 6,
+    "embalado_peso_g": 150,
+    "dimensoes_cm": [
+     15,
+     12,
+     8
+    ]
+   },
+   "custo_peca": 22.31,
+   "precos": {
+    "shopee": {
+     "sugerido": 59.9,
+     "minimo": 39.9,
+     "lucro_sugerido": {
+      "preco": 59.9,
+      "taxa": 16.48,
+      "imposto": 3.59,
+      "custo": 22.31,
+      "lucro": 15.02,
+      "margem": 0.2507
+     },
+     "kit2": 122.9,
+     "kit3": 162.9
+    },
+    "tiktok": {
+     "sugerido": 54.9,
+     "minimo": 37.9,
+     "lucro_sugerido": {
+      "preco": 54.9,
+      "taxa": 12.59,
+      "imposto": 3.29,
+      "custo": 22.31,
+      "lucro": 14.21,
+      "margem": 0.2588
+     },
+     "kit2": 93.9,
+     "kit3": 132.9
+    },
+    "mercadolivre": {
+     "sugerido": 57.9,
+     "minimo": 38.9,
+     "lucro_sugerido": {
+      "preco": 57.9,
+      "taxa": 14.7,
+      "imposto": 3.47,
+      "custo": 22.31,
+      "lucro": 14.92,
+      "margem": 0.2576
+     },
+     "kit2": 82.9,
+     "kit3": 121.9
+    }
+   },
+   "plataformas": {
+    "shopee": {
+     "anuncios": 40,
+     "preco_mediano": 46.87,
+     "preco_min": 16.93,
+     "preco_max": 85.61,
+     "vendas_total": 3050,
+     "concentracao_top3": 0.681,
+     "anuncios_com_venda": 29,
+     "top": [
+      {
+       "plataforma": "shopee",
+       "termo": "vaso impressão 3d",
+       "id": "shopee-10",
+       "titulo": "Vaso Impressão 3D modelo 10",
+       "preco": 75.11,
+       "preco_max": 0,
+       "vendas": 791,
+       "avaliacao": 4.6,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "vaso impressão 3d",
+       "id": "shopee-23",
+       "titulo": "Vaso Impressão 3D modelo 23",
+       "preco": 78.04,
+       "preco_max": 0,
+       "vendas": 537,
+       "avaliacao": 4.5,
+       "loja": "Loja G",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "vaso impressão 3d",
+       "id": "shopee-39",
+       "titulo": "Vaso Impressão 3D modelo 39",
+       "preco": 47.66,
+       "preco_max": 0,
+       "vendas": 330,
+       "avaliacao": 4.3,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "vaso impressão 3d",
+       "id": "shopee-2",
+       "titulo": "Vaso Impressão 3D modelo 2",
+       "preco": 53.34,
+       "preco_max": 0,
+       "vendas": 291,
+       "avaliacao": 4.7,
+       "loja": "Loja B",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "vaso impressão 3d",
+       "id": "shopee-9",
+       "titulo": "Vaso Impressão 3D modelo 9",
+       "preco": 49.84,
+       "preco_max": 0,
+       "vendas": 159,
+       "avaliacao": 4.1,
+       "loja": "Loja C",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "vaso impressão 3d",
+       "id": "shopee-15",
+       "titulo": "Vaso Impressão 3D modelo 15",
+       "preco": 32.59,
+       "preco_max": 0,
+       "vendas": 128,
+       "avaliacao": 4.1,
+       "loja": "Loja C",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "vaso impressão 3d",
+       "id": "shopee-35",
+       "titulo": "Vaso Impressão 3D modelo 35",
+       "preco": 22.64,
+       "preco_max": 0,
+       "vendas": 97,
+       "avaliacao": 4.6,
+       "loja": "Loja B",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "vaso impressão 3d",
+       "id": "shopee-16",
+       "titulo": "Vaso Impressão 3D modelo 16",
+       "preco": 32.34,
+       "preco_max": 0,
+       "vendas": 55,
+       "avaliacao": 4.1,
+       "loja": "Loja G",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "vaso impressão 3d",
+       "id": "shopee-18",
+       "titulo": "Vaso Impressão 3D modelo 18",
+       "preco": 82.86,
+       "preco_max": 0,
+       "vendas": 53,
+       "avaliacao": 4.9,
+       "loja": "Loja J",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "shopee",
+       "termo": "vaso impressão 3d",
+       "id": "shopee-22",
+       "titulo": "Vaso Impressão 3D modelo 22",
+       "preco": 17.18,
+       "preco_max": 0,
+       "vendas": 51,
+       "avaliacao": 4.4,
+       "loja": "Loja C",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      }
+     ],
+     "lucro_no_preco_mediano": {
+      "preco": 46.87,
+      "taxa": 13.87,
+      "imposto": 2.81,
+      "custo": 22.31,
+      "lucro": 5.38,
+      "margem": 0.1147
+     },
+     "nicho": {
+      "nota": 6.2,
+      "situacao": "disputado",
+      "partes": {
+       "procura": 10,
+       "concorrencia": 3.2,
+       "espaco": 7.2,
+       "margem": 3.3
+      }
+     }
+    },
+    "mercadolivre": {
+     "anuncios": 40,
+     "preco_mediano": 59.7,
+     "preco_min": 18.41,
+     "preco_max": 87.68,
+     "vendas_total": 1690,
+     "concentracao_top3": 0.642,
+     "anuncios_com_venda": 26,
+     "top": [
+      {
+       "plataforma": "mercadolivre",
+       "termo": "vaso impressão 3d",
+       "id": "mercadolivre-11",
+       "titulo": "Vaso Impressão 3D modelo 11",
+       "preco": 38.67,
+       "preco_max": 0,
+       "vendas": 246,
+       "avaliacao": 4.7,
+       "loja": "Loja D",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "vaso impressão 3d",
+       "id": "mercadolivre-31",
+       "titulo": "Vaso Impressão 3D modelo 31",
+       "preco": 66.65,
+       "preco_max": 0,
+       "vendas": 216,
+       "avaliacao": 4.5,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "vaso impressão 3d",
+       "id": "mercadolivre-30",
+       "titulo": "Vaso Impressão 3D modelo 30",
+       "preco": 59.63,
+       "preco_max": 0,
+       "vendas": 166,
+       "avaliacao": 4.4,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "vaso impressão 3d",
+       "id": "mercadolivre-32",
+       "titulo": "Vaso Impressão 3D modelo 32",
+       "preco": 47.83,
+       "preco_max": 0,
+       "vendas": 125,
+       "avaliacao": 4.7,
+       "loja": "Loja J",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "vaso impressão 3d",
+       "id": "mercadolivre-13",
+       "titulo": "Vaso Impressão 3D modelo 13",
+       "preco": 59.76,
+       "preco_max": 0,
+       "vendas": 88,
+       "avaliacao": 4.3,
+       "loja": "Loja F",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "vaso impressão 3d",
+       "id": "mercadolivre-0",
+       "titulo": "Vaso Impressão 3D modelo 0",
+       "preco": 73.1,
+       "preco_max": 0,
+       "vendas": 85,
+       "avaliacao": 4.6,
+       "loja": "Loja F",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "vaso impressão 3d",
+       "id": "mercadolivre-21",
+       "titulo": "Vaso Impressão 3D modelo 21",
+       "preco": 72.33,
+       "preco_max": 0,
+       "vendas": 73,
+       "avaliacao": 4.2,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "vaso impressão 3d",
+       "id": "mercadolivre-12",
+       "titulo": "Vaso Impressão 3D modelo 12",
+       "preco": 31.23,
+       "preco_max": 0,
+       "vendas": 58,
+       "avaliacao": 5.0,
+       "loja": "Loja I",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "vaso impressão 3d",
+       "id": "mercadolivre-4",
+       "titulo": "Vaso Impressão 3D modelo 4",
+       "preco": 40.53,
+       "preco_max": 0,
+       "vendas": 54,
+       "avaliacao": 4.3,
+       "loja": "Loja A",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      },
+      {
+       "plataforma": "mercadolivre",
+       "termo": "vaso impressão 3d",
+       "id": "mercadolivre-6",
+       "titulo": "Vaso Impressão 3D modelo 6",
+       "preco": 51.64,
+       "preco_max": 0,
+       "vendas": 53,
+       "avaliacao": 4.6,
+       "loja": "Loja H",
+       "link": "https://exemplo.invalid",
+       "imagem": null
+      }
+     ],
+     "lucro_no_preco_mediano": {
+      "preco": 59.7,
+      "taxa": 14.91,
+      "imposto": 3.58,
+      "custo": 22.31,
+      "lucro": 16.4,
+      "margem": 0.2747
+     },
+     "nicho": {
+      "nota": 7.0,
+      "situacao": "disputado",
+      "partes": {
+       "procura": 8.4,
+       "concorrencia": 3.6,
+       "espaco": 6.5,
+       "margem": 7.8
+      }
+     }
+    }
+   },
+   "nota": 7.0,
+   "modelos": [
+    {
+     "id": 0,
+     "titulo": "Vaso Impressão 3D (modelo exemplo 0)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 6722,
+     "impressoes": 3592,
+     "curtidas": 1063,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "vaso impressão 3d"
+    },
+    {
+     "id": 1,
+     "titulo": "Vaso Impressão 3D (modelo exemplo 1)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 8989,
+     "impressoes": 1942,
+     "curtidas": 856,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "vaso impressão 3d"
+    },
+    {
+     "id": 2,
+     "titulo": "Vaso Impressão 3D (modelo exemplo 2)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 3173,
+     "impressoes": 2173,
+     "curtidas": 750,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "vaso impressão 3d"
+    },
+    {
+     "id": 3,
+     "titulo": "Vaso Impressão 3D (modelo exemplo 3)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC-SA",
+     "venda_permitida": false,
+     "downloads": 8267,
+     "impressoes": 2611,
+     "curtidas": 915,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "vaso impressão 3d"
+    },
+    {
+     "id": 4,
+     "titulo": "Vaso Impressão 3D (modelo exemplo 4)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 3435,
+     "impressoes": 1143,
+     "curtidas": 1134,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "vaso impressão 3d"
+    },
+    {
+     "id": 5,
+     "titulo": "Vaso Impressão 3D (modelo exemplo 5)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC",
+     "venda_permitida": false,
+     "downloads": 4819,
+     "impressoes": 1844,
+     "curtidas": 1813,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "vaso impressão 3d"
+    },
+    {
+     "id": 6,
+     "titulo": "Vaso Impressão 3D (modelo exemplo 6)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "Standard Digital File License",
+     "venda_permitida": false,
+     "downloads": 2089,
+     "impressoes": 168,
+     "curtidas": 1300,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "vaso impressão 3d"
+    },
+    {
+     "id": 7,
+     "titulo": "Vaso Impressão 3D (modelo exemplo 7)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-NC-SA",
+     "venda_permitida": false,
+     "downloads": 4020,
+     "impressoes": 2957,
+     "curtidas": 334,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "vaso impressão 3d"
+    },
+    {
+     "id": 8,
+     "titulo": "Vaso Impressão 3D (modelo exemplo 8)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY-SA",
+     "venda_permitida": true,
+     "downloads": 324,
+     "impressoes": 2312,
+     "curtidas": 845,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "vaso impressão 3d"
+    },
+    {
+     "id": 9,
+     "titulo": "Vaso Impressão 3D (modelo exemplo 9)",
+     "link": "https://makerworld.com/pt",
+     "imagem": null,
+     "licenca": "BY",
+     "venda_permitida": true,
+     "downloads": 3781,
+     "impressoes": 3496,
+     "curtidas": 1879,
+     "autor": "Autor exemplo",
+     "exclusivo": false,
+     "termo": "vaso impressão 3d"
+    }
+   ],
+   "tendencia_7d": null
+  }
+ ],
+ "config": {
+  "custos": {
+   "filamento_preco_kg": 110.0,
+   "perda_percentual": 0.08,
+   "impressora_watts": 150,
+   "energia_kwh": 0.95,
+   "depreciacao_hora": 1.2,
+   "embalagem": 2.5,
+   "imposto_percentual": 0.06,
+   "margem_desejada": 0.25
+  },
+  "taxas": {
+   "shopee": {
+    "faixas": [
+     [
+      79.99,
+      0.2,
+      4.5
+     ],
+     [
+      99.99,
+      0.14,
+      16.0
+     ],
+     [
+      199.99,
+      0.14,
+      20.0
+     ],
+     [
+      999999,
+      0.14,
+      26.0
+     ]
+    ],
+    "cpf_acima_450_pedidos": false
+   },
+   "tiktok": {
+    "faixas": [
+     [
+      49.99,
+      0.1,
+      4.0
+     ],
+     [
+      999999,
+      0.06,
+      6.0
+     ]
+    ],
+    "programa_frete_percentual": 0.06,
+    "programa_frete_teto": 50.0,
+    "usa_programa_frete": true
+   },
+   "mercadolivre": {
+    "tipo_anuncio": "classico",
+    "percentual_classico": 0.12,
+    "percentual_premium": 0.17,
+    "custo_fixo_abaixo_79": [
+     [
+      18.99,
+      6.25
+     ],
+     [
+      48.99,
+      6.65
+     ],
+     [
+      78.99,
+      7.75
+     ]
+    ]
+   }
+  }
+ },
+ "demo": true
+}

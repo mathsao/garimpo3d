@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garimpo3D — painel</title>
+<style>
+  :root{--bg:#0f1012;--card:#17191c;--line:#2a2d32;--txt:#e9e7e2;--mut:#8d9097;
+        --acc:#ff7a1a;--ok:#3ecf8e;--warn:#f5b83d;--bad:#ff5d5d;--r:10px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif}
+  header{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
+  h1{margin:0;font-size:22px;letter-spacing:-.02em}
+  h1 b{color:var(--acc)}
+  .mut{color:var(--mut)} .sm{font-size:13px}
+  nav{display:flex;gap:6px;margin-left:auto}
+  nav button{background:none;border:1px solid var(--line);color:var(--txt);padding:7px 14px;border-radius:99px;cursor:pointer;font:inherit}
+  nav button.on{background:var(--acc);border-color:var(--acc);color:#111;font-weight:600}
+  main{padding:22px 28px;max-width:1280px;margin:auto}
+  .aviso{background:#2b2213;border:1px solid #5a4319;color:#f3d39a;padding:10px 14px;border-radius:var(--r);margin-bottom:18px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+  .card h3{margin:0 0 4px;font-size:16px;text-transform:capitalize}
+  .nota{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+  .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
+  .aberto{color:var(--ok);border-color:#24553f}.disputado{color:var(--warn);border-color:#5a4a1f}.dominado{color:var(--bad);border-color:#5c2a2a}
+  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+  th{color:var(--mut);font-weight:500}
+  td.n,th.n{text-align:right;white-space:nowrap}
+  .pos{color:var(--ok)} .neg{color:var(--bad)}
+  details{margin-top:10px} summary{cursor:pointer;color:var(--acc);font-size:13px}
+  a{color:#8ab4ff}
+  .row{display:flex;gap:14px;align-items:center;justify-content:space-between}
+  input{background:#0c0d0f;border:1px solid var(--line);color:var(--txt);padding:8px 10px;border-radius:8px;font:inherit;width:120px}
+  label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+  .btn{background:var(--acc);color:#111;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;font:inherit}
+  .btn.sec{background:none;color:var(--txt);border:1px solid var(--line)}
+  .thumbs{display:flex;gap:6px;margin:8px 0}.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+  .lic-ok{color:var(--ok)}.lic-no{color:var(--bad)}.lic-q{color:var(--warn)}
+  pre{white-space:pre-wrap;font:13px/1.5 inherit;color:#cfcdc8;margin:6px 0 0}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Garimpo<b>3D</b></h1>
+  <span class="mut sm" id="atualizado">carregando…</span>
+  <nav>
+    <button data-aba="nichos" class="on">Nichos</button>
+    <button data-aba="fila">Anúncios</button>
+    <button data-aba="calc">Calculadora</button>
+  </nav>
+</header>
+<main>
+  <div id="aviso"></div>
+  <section id="nichos" class="grid"></section>
+  <section id="fila" class="grid hidden"></section>
+  <section id="calc" class="hidden">
+    <div class="card" style="max-width:720px">
+      <h3>Quanto cobrar</h3>
+      <p class="mut sm">Seus custos vêm do <code>config.yaml</code>. Informe a peça:</p>
+      <div class="row" style="justify-content:flex-start;flex-wrap:wrap">
+        <label>Peso (g)<input id="c-peso" type="number" value="60"></label>
+        <label>Tempo (h)<input id="c-horas" type="number" value="3" step="0.25"></label>
+        <label>Peças no kit<input id="c-kit" type="number" value="1" min="1" max="5"></label>
+      </div>
+      <div id="c-saida" style="margin-top:14px"></div>
+    </div>
+  </section>
+</main>
+<script>
+const REPO = (() => { // mathsao.github.io/garimpo3d -> mathsao/garimpo3d
+  const m = location.hostname.match(/^(.+)\.github\.io$/);
+  return m ? `${m[1]}/${location.pathname.split('/')[1]}` : 'mathsao/garimpo3d';
+})();
+const R = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
+const P = v => (v*100).toFixed(0) + '%';
+const NOMES = {shopee:'Shopee', tiktok:'TikTok Shop', mercadolivre:'Mercado Livre'};
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let G = null, FILA = [];
+
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  ['nichos','fila','calc'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== b.dataset.aba));
+});
+
+async function carregar() {
+  const pegar = async u => { try { const r = await fetch(u + '?t=' + Date.now()); return r.ok ? r.json() : null; } catch { return null; } };
+  G = await pegar('data/garimpo.json');
+  FILA = (await pegar('data/fila.json')) || [];
+  if (!G) { document.getElementById('atualizado').textContent = 'ainda sem dados — rode o garimpo'; return; }
+  document.getElementById('atualizado').textContent = 'atualizado em ' + new Date(G.atualizado).toLocaleString('pt-BR');
+  if (G.demo) document.getElementById('aviso').innerHTML = '<div class="aviso">Dados de exemplo (inventados). Configure as chaves e rode o garimpo para ver dados reais.</div>';
+  nichos(); fila(); calc();
+}
+
+function licenca(m) {
+  const cls = m.venda_permitida === true ? 'lic-ok' : m.venda_permitida === false ? 'lic-no' : 'lic-q';
+  const txt = m.venda_permitida === true ? 'permite venda' : m.venda_permitida === false ? 'não permite venda' : 'conferir';
+  return `<span class="${cls}">${esc(m.licenca)} · ${txt}</span>`;
+}
+
+function nichos() {
+  document.getElementById('nichos').innerHTML = G.termos.map(t => {
+    const plats = Object.entries(t.plataformas).filter(([,v]) => v.anuncios);
+    const sit = plats.map(([,v]) => v.nicho?.situacao).find(Boolean) || 'sem dados';
+    const tend = t.tendencia_7d == null ? '' : `<span class="${t.tendencia_7d >= 0 ? 'pos':'neg'} sm">${t.tendencia_7d >= 0 ? '▲':'▼'} ${P(Math.abs(t.tendencia_7d))} em 7 dias</span>`;
+    const precos = Object.entries(t.precos).map(([p,v]) => `<tr><td>${NOMES[p]}</td><td class="n">${R(v.sugerido)}</td>
+      <td class="n ${v.lucro_sugerido.lucro>=0?'pos':'neg'}">${R(v.lucro_sugerido.lucro)}</td><td class="n mut">${R(v.minimo)}</td>
+      <td class="n mut">${R(v.kit2)} / ${R(v.kit3)}</td></tr>`).join('');
+    const mercado = plats.map(([p,v]) => `<tr><td>${NOMES[p]}</td><td class="n">${v.anuncios}</td><td class="n">${R(v.preco_mediano)}</td>
+      <td class="n">${v.vendas_total.toLocaleString('pt-BR')}</td><td class="n">${P(v.concentracao_top3)}</td>
+      <td class="n ${v.lucro_no_preco_mediano.lucro>=0?'pos':'neg'}">${R(v.lucro_no_preco_mediano.lucro)}</td></tr>`).join('');
+    const top = plats.flatMap(([p,v]) => v.top.slice(0,5).map(i => ({...i, p}))).sort((a,b) => b.vendas-a.vendas).slice(0,8)
+      .map(i => `<tr><td><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.titulo.slice(0,60))}</a><div class="mut sm">${NOMES[i.p]} · ${esc(i.loja)}</div></td>
+      <td class="n">${R(i.preco)}</td><td class="n">${i.vendas}</td></tr>`).join('');
+    const modelos = (t.modelos||[]).map(m => `<tr><td><a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.titulo.slice(0,60))}</a>
+      <div class="sm">${licenca(m)}</div></td><td class="n">${(m.downloads||0).toLocaleString('pt-BR')}</td></tr>`).join('');
+    return `<article class="card">
+      <div class="row"><div><h3>${esc(t.termo)}</h3><span class="pill ${sit}">${sit}</span> ${tend}</div>
+      <div class="nota">${t.nota.toFixed(1)}</div></div>
+      <p class="mut sm">Custo da peça: <b style="color:var(--txt)">${R(t.custo_peca)}</b> (${t.peca.peso_g} g · ${t.peca.horas} h)</p>
+      <table><tr><th>Preço sugerido</th><th class="n">Preço</th><th class="n">Lucro</th><th class="n">Mínimo</th><th class="n">Kit 2 / 3</th></tr>${precos}</table>
+      ${mercado ? `<details open><summary>Mercado</summary><table><tr><th></th><th class="n">Anúncios</th><th class="n">Mediana</th><th class="n">Vendas</th><th class="n">Top 3 lojas</th><th class="n">Seu lucro na mediana</th></tr>${mercado}</table></details>` : '<p class="mut sm">Sem dados de mercado ainda.</p>'}
+      ${top ? `<details><summary>Mais vendidos</summary><table><tr><th>Anúncio</th><th class="n">Preço</th><th class="n">Vendas</th></tr>${top}</table></details>` : ''}
+      ${modelos ? `<details><summary>Modelos no MakerWorld (${t.modelos.length})</summary><table><tr><th>Modelo</th><th class="n">Downloads</th></tr>${modelos}</table></details>` : ''}
+    </article>`;
+  }).join('') || '<p class="mut">Nenhum termo analisado.</p>';
+}
+
+function fila() {
+  const el = document.getElementById('fila');
+  if (!FILA.length) { el.innerHTML = `<div class="card"><h3>Nenhum rascunho ainda</h3><p class="mut sm">Rode o workflow <b>Gerar anúncios</b> no GitHub para criar rascunhos dos melhores nichos.</p>
+    <a class="btn" href="https://github.com/${REPO}/actions/workflows/gerar.yml" target="_blank" rel="noopener">Abrir “Gerar anúncios”</a></div>`; return; }
+  el.innerHTML = FILA.slice().reverse().map(r => {
+    const pub = Object.entries(r.publicado||{}).map(([p,v]) => v.id ? `<div class="sm pos">✓ ${NOMES[p]}: ${v.link ? `<a href="${esc(v.link)}" target="_blank">${esc(v.id)}</a>` : esc(v.id)}</div>` : `<div class="sm neg">✗ ${NOMES[p]}: ${esc(v.erro)}</div>`).join('');
+    const pend = r.status !== 'publicado';
+    return `<article class="card">
+      <div class="row"><span class="pill">${esc(r.status)}</span><code class="sm mut">${esc(r.id)}</code></div>
+      <h3 style="text-transform:none;margin-top:8px">${esc(r.titulo)}</h3>
+      <div class="thumbs">${(r.imagens||[]).map(i => `<img src="${esc(i)}" alt="">`).join('')}</div>
+      <table>${Object.entries(r.precos).map(([p,v]) => `<tr><td>${NOMES[p]}</td><td class="n">${R(v)}</td></tr>`).join('')}</table>
+      <details><summary>Títulos e descrição</summary><ol class="sm">${(r.titulos||[]).map(t => `<li>${esc(t)}</li>`).join('')}</ol><pre>${esc(r.descricao)}</pre></details>
+      ${(r.modelos||[]).length ? `<details><summary>Modelos 3D</summary>${r.modelos.map(m => `<div class="sm"><a href="${esc(m.link)}" target="_blank">${esc(m.titulo)}</a> · ${licenca(m)}</div>`).join('')}</details>` : ''}
+      <div style="margin-top:10px">${pub}</div>
+      ${pend ? `<div class="row" style="margin-top:12px;justify-content:flex-start"><button class="btn" onclick="aprovar('${esc(r.id)}')">Aprovar e publicar</button><span class="mut sm" id="ok-${esc(r.id)}"></span></div>` : ''}
+    </article>`;
+  }).join('');
+}
+
+function aprovar(id) {
+  navigator.clipboard?.writeText(id).catch(()=>{});
+  document.getElementById('ok-' + id).textContent = 'ID copiado. Cole no campo “ids” e clique em Run workflow.';
+  window.open(`https://github.com/${REPO}/actions/workflows/publicar.yml`, '_blank', 'noopener');
+}
+
+// --- calculadora: mesma regra do garimpo/taxas.py ---
+function taxa(p, preco) {
+  const t = G.config.taxas[p];
+  if (p === 'shopee') for (const [ate,pct,fixa0] of t.faixas) if (preco <= ate) {
+    let fixa = preco < 9 ? Math.min(fixa0, preco/2) : fixa0; if (t.cpf_acima_450_pedidos) fixa += 3; return preco*pct + fixa; }
+  if (p === 'tiktok') for (const [ate,pct,fixa] of t.faixas) if (preco <= ate) {
+    const extra = t.usa_programa_frete ? Math.min(preco*t.programa_frete_percentual, t.programa_frete_teto) : 0; return preco*pct + fixa + extra; }
+  if (p === 'mercadolivre') { const pct = t.tipo_anuncio === 'premium' ? t.percentual_premium : t.percentual_classico;
+    let fixa = 0; for (const [ate,v] of t.custo_fixo_abaixo_79) if (preco <= ate) { fixa = v; break; } return preco*pct + fixa; }
+}
+function lucro(p, preco, custo) { const c = G.config.custos; return preco - taxa(p,preco) - preco*c.imposto_percentual - c.embalagem - custo; }
+function sugerido(p, custo, m) { for (let x = 1; x < 5000; x = Math.round((x+0.1)*100)/100) if (lucro(p,x,custo)/x >= m) { const r = Math.floor(x)+0.9; return lucro(p,r,custo)/r >= m ? r : x; } }
+function calc() {
+  if (!G?.config) return;
+  const run = () => {
+    const c = G.config.custos, peso = +document.getElementById('c-peso').value, h = +document.getElementById('c-horas').value, k = Math.max(1, +document.getElementById('c-kit').value);
+    const unit = peso/1000*c.filamento_preco_kg*(1+c.perda_percentual) + c.impressora_watts/1000*h*c.energia_kwh + c.depreciacao_hora*h;
+    const custo = unit*k;
+    document.getElementById('c-saida').innerHTML = `<p class="sm mut">Custo de produção: <b style="color:var(--txt)">${R(custo)}</b>${k>1?` (${k} × ${R(unit)})`:''}</p>
+      <table><tr><th></th><th class="n">Preço sugerido (${P(c.margem_desejada)})</th><th class="n">Lucro</th><th class="n">Preço mínimo</th></tr>${
+      Object.keys(NOMES).map(p => { const s = sugerido(p,custo,c.margem_desejada), mn = sugerido(p,custo,0);
+        return `<tr><td>${NOMES[p]}</td><td class="n">${R(s)}</td><td class="n pos">${R(lucro(p,s,custo))}</td><td class="n mut">${R(mn)}</td></tr>`; }).join('')}</table>`;
+  };
+  ['c-peso','c-horas','c-kit'].forEach(id => document.getElementById(id).oninput = run); run();
+}
+carregar();
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+"""Linha de comando.
+
+  python -m garimpo.cli garimpar           # coleta e analisa tudo (robô agendado)
+  python -m garimpo.cli gerar --top 3      # cria rascunhos de anúncio dos melhores nichos
+  python -m garimpo.cli publicar --ids a,b # publica rascunhos aprovados
+  python -m garimpo.cli demo               # dados de exemplo para ver o painel
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import random
+from datetime import datetime, timezone
+
+from . import DADOS, carregar_config
+from .analise import analisar_termo, tendencia
+from .coletores import PLATAFORMAS, makerworld
+
+GARIMPO = DADOS / "garimpo.json"
+FILA = DADOS / "fila.json"
+HISTORICO = DADOS / "historico.json"
+
+
+def _ler(caminho, padrao):
+    try:
+        return json.loads(caminho.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return padrao
+
+
+def _salvar(caminho, dados):
+    caminho.parent.mkdir(parents=True, exist_ok=True)
+    caminho.write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def _agora():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+# ------------------------------------------------------------------ garimpar
+def garimpar(cfg: dict, coletar=None, buscar_modelos=None) -> dict:
+    coletar = coletar or (lambda plat, termo, n: PLATAFORMAS[plat](termo, n))
+    buscar_modelos = buscar_modelos or makerworld.buscar
+    historico = _ler(HISTORICO, {})
+    termos = []
+    for termo in cfg["termos_busca"]:
+        print(f"== {termo}")
+        coletado = {}
+        for plat in PLATAFORMAS:
+            try:
+                itens = coletar(plat, termo, cfg["resultados_por_termo"])
+            except Exception as e:  # uma plataforma fora do ar não para o resto
+                print(f"[{plat}] falhou: {e}")
+                itens = []
+            if itens:
+                coletado[plat] = itens
+        modelos = []
+        if cfg["makerworld"]["ativo"]:
+            try:
+                modelos = buscar_modelos(termo, cfg["makerworld"]["resultados_por_termo"])
+            except Exception as e:
+                print(f"[makerworld] falhou: {e}")
+        analise = analisar_termo(cfg, termo, coletado, modelos)
+        vendas = sum(p.get("vendas_total", 0) for p in analise["plataformas"].values())
+        analise["tendencia_7d"] = tendencia(historico, termo, vendas)
+        historico.setdefault(termo, []).append({"data": _agora()[:10], "vendas": vendas})
+        historico[termo] = historico[termo][-60:]
+        termos.append(analise)
+    termos.sort(key=lambda t: t["nota"], reverse=True)
+    saida = {"atualizado": _agora(), "termos": termos,
+             "config": {"custos": cfg["custos"], "taxas": cfg["taxas"]}}
+    _salvar(GARIMPO, saida)
+    _salvar(HISTORICO, historico)
+    print(f"Pronto: {len(termos)} termos analisados.")
+    return saida
+
+
+# ------------------------------------------------------------------ gerar
+def gerar(cfg: dict, top: int = 3, termos: list[str] | None = None, com_ia: bool = True) -> list[dict]:
+    from .anuncio import gerar_imagens, gerar_texto
+
+    garimpo = _ler(GARIMPO, {"termos": []})
+    fila = _ler(FILA, [])
+    escolhidos = [t for t in garimpo["termos"] if not termos or t["termo"] in termos][:top]
+    novos = []
+    for t in escolhidos:
+        rid = hashlib.sha1(f"{t['termo']}{_agora()}".encode()).hexdigest()[:10]
+        concorrentes = [i["titulo"] for p in t["plataformas"].values() for i in p.get("top", [])]
+        texto = gerar_texto(cfg, t["termo"], concorrentes) if com_ia else {
+            "titulos": [t["termo"].title()], "descricao": "", "palavras_chave": [], "cores_sugeridas": []}
+        imagens = gerar_imagens(cfg, rid, t["termo"]) if com_ia and cfg["ia"]["gerar_imagens"] else []
+        rascunho = {
+            "id": rid,
+            "criado": _agora(),
+            "termo": t["termo"],
+            "titulo": texto["titulos"][0],
+            "titulos": texto["titulos"],
+            "descricao": texto["descricao"],
+            "palavras_chave": texto.get("palavras_chave", []),
+            "cores": texto.get("cores_sugeridas", []),
+            "imagens": imagens,
+            "peca": t["peca"],
+            "precos": {p: v["sugerido"] for p, v in t["precos"].items()},
+            "modelos": t["modelos"][:5],
+            "status": "pendente",
+            "publicado": {},
+        }
+        fila.append(rascunho)
+        novos.append(rascunho)
+        print(f"Rascunho {rid}: {rascunho['titulo']}")
+    _salvar(FILA, fila)
+    if not cfg["publicacao"]["exige_aprovacao"] and novos:
+        publicar(cfg, [r["id"] for r in novos])
+    return novos
+
+
+# ------------------------------------------------------------------ publicar
+def publicar(cfg: dict, ids: list[str]) -> None:
+    from .publicadores import PUBLICADORES
+
+    fila = _ler(FILA, [])
+    for r in fila:
+        if r["id"] not in ids or r["status"] == "publicado":
+            continue
+        r["status"] = "aprovado"
+        for plat in cfg["publicacao"]["plataformas"]:
+            if plat in r["publicado"] and r["publicado"][plat].get("id"):
+                continue
+            try:
+                r["publicado"][plat] = PUBLICADORES[plat](cfg, r)
+                print(f"[{plat}] publicado: {r['publicado'][plat]}")
+            except Exception as e:
+                r["publicado"][plat] = {"erro": str(e)[:400]}
+                print(f"[{plat}] erro: {e}")
+        ok = [p for p in r["publicado"].values() if p.get("id")]
+        r["status"] = "publicado" if len(ok) == len(cfg["publicacao"]["plataformas"]) else (
+            "parcial" if ok else "erro")
+        r["atualizado"] = _agora()
+    _salvar(FILA, fila)
+
+
+# ------------------------------------------------------------------ demo
+def demo(cfg: dict) -> None:
+    """Dados inventados, só para ver o painel funcionando antes de ter as chaves."""
+    rnd = random.Random(42)
+
+    def falso(plat, termo, n):
+        lojas = [f"Loja {c}" for c in "ABCDEFGHIJ"]
+        return [{
+            "plataforma": plat, "termo": termo, "id": f"{plat}-{i}",
+            "titulo": f"{termo.title()} modelo {i}", "preco": round(rnd.uniform(15, 90), 2),
+            "preco_max": 0, "vendas": int(rnd.paretovariate(1.2) * 20) if rnd.random() > .3 else 0,
+            "avaliacao": round(rnd.uniform(4, 5), 1), "loja": rnd.choice(lojas),
+            "link": "https://exemplo.invalid", "imagem": None,
+        } for i in range(n)] if plat != "tiktok" else []
+
+    def modelos(termo, n):
+        lic = ["BY", "BY-NC", "BY-SA", "Standard Digital File License", "BY-NC-SA"]
+        return [{"id": i, "titulo": f"{termo.title()} (modelo exemplo {i})",
+                 "link": "https://makerworld.com/pt", "imagem": None,
+                 "licenca": (l := rnd.choice(lic)), "venda_permitida": makerworld._permite_venda(l),
+                 "downloads": rnd.randint(100, 9000), "impressoes": rnd.randint(50, 4000),
+                 "curtidas": rnd.randint(10, 2000), "autor": "Autor exemplo",
+                 "exclusivo": False, "termo": termo} for i in range(n)]
+
+    out = garimpar(cfg, coletar=falso, buscar_modelos=modelos)
+    out["demo"] = True
+    _salvar(GARIMPO, out)
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="garimpo")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("garimpar")
+    g = sub.add_parser("gerar")
+    g.add_argument("--top", type=int, default=3)
+    g.add_argument("--termos", default="")
+    p = sub.add_parser("publicar")
+    p.add_argument("--ids", required=True)
+    sub.add_parser("demo")
+    a = ap.parse_args()
+    cfg = carregar_config()
+    if a.cmd == "garimpar":
+        garimpar(cfg)
+    elif a.cmd == "gerar":
+        gerar(cfg, a.top, [t.strip() for t in a.termos.split(",") if t.strip()] or None)
+    elif a.cmd == "publicar":
+        publicar(cfg, [i.strip() for i in a.ids.split(",") if i.strip()])
+    elif a.cmd == "demo":
+        demo(cfg)
+
+
+if __name__ == "__main__":
+    main()

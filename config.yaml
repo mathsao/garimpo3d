@@ -1,0 +1,95 @@
+# ============================================================
+#  Garimpo3D (uso pessoal) — configuração
+#  Edite à vontade. Valores de taxas conferidos em dez/2026;
+#  confira sempre na Central do Vendedor de cada plataforma.
+# ============================================================
+
+# Termos que o robô vai garimpar em todas as plataformas
+termos_busca:
+  - suporte headset impressão 3d
+  - vaso impressão 3d
+  - organizador de mesa 3d
+  - suporte controle ps5 3d
+  - chaveiro personalizado 3d
+  - luminária 3d
+
+# Quantos resultados buscar por termo em cada plataforma
+resultados_por_termo: 40
+
+# ---------- Seus custos de produção ----------
+custos:
+  filamento_preco_kg: 110.00      # R$ por kg do filamento (PLA/PETG)
+  perda_percentual: 0.08          # 8% de perda (suportes, falhas)
+  impressora_watts: 150           # consumo médio da impressora
+  energia_kwh: 0.95               # R$ por kWh
+  depreciacao_hora: 1.20          # desgaste da máquina por hora (R$)
+  embalagem: 2.50                 # R$ por pedido
+  imposto_percentual: 0.06        # ex.: Simples/MEI ~6%; use 0 se não tiver
+  margem_desejada: 0.25           # 25% de lucro sobre o preço de venda
+
+# ---------- Taxas das plataformas ----------
+taxas:
+  shopee:
+    # faixas desde 01/10/2026 (CNPJ e CPF). [preço_até, percentual, fixa]
+    faixas:
+      - [79.99, 0.20, 4.50]
+      - [99.99, 0.14, 16.00]
+      - [199.99, 0.14, 20.00]
+      - [999999, 0.14, 26.00]
+    cpf_acima_450_pedidos: false   # true = +R$3 por item
+  tiktok:
+    # desde 15/07/2026: abaixo de R$50 = 10% + R$4 ; R$50+ = 6% + R$6
+    faixas:
+      - [49.99, 0.10, 4.00]
+      - [999999, 0.06, 6.00]
+    programa_frete_percentual: 0.06  # taxa do Programa de Frete (teto R$50)
+    programa_frete_teto: 50.00
+    usa_programa_frete: true
+  mercadolivre:
+    tipo_anuncio: classico           # classico ou premium
+    percentual_classico: 0.12        # varia por categoria (10% a 14%)
+    percentual_premium: 0.17         # varia por categoria (15% a 19%)
+    # custo abaixo de R$79 (Envios Flex). Coleta/Full cobram por peso.
+    custo_fixo_abaixo_79:
+      - [18.99, 6.25]
+      - [48.99, 6.65]
+      - [78.99, 7.75]
+
+# ---------- Dados padrão de uma peça ----------
+# Usados quando o termo não tem valores próprios em "pecas" abaixo.
+peca_padrao:
+  peso_g: 60          # filamento gasto
+  horas: 3.0          # tempo de impressão
+  embalado_peso_g: 150
+  dimensoes_cm: [15, 12, 8]   # comprimento, largura, altura da caixa
+
+# Valores por termo (opcional) — sobrescreve peca_padrao
+pecas:
+  vaso impressão 3d: {peso_g: 120, horas: 6}
+  chaveiro personalizado 3d: {peso_g: 8, horas: 0.5, embalado_peso_g: 40, dimensoes_cm: [10, 8, 2]}
+
+# ---------- Publicação ----------
+publicacao:
+  marca: Genérica
+  condicao: novo
+  shopee_canal_logistico_id: 0   # preencha com o ID do seu canal (ver README)
+  ml_modo_envio: me2             # me2 = Mercado Envios
+  # true = nada é publicado sem você aprovar no painel (recomendado)
+  exige_aprovacao: true
+  plataformas: [shopee, mercadolivre, tiktok]
+  estoque_inicial: 10
+  prazo_fabricacao_dias: 3
+
+# ---------- IA ----------
+ia:
+  modelo_texto: gpt-4.1-mini
+  modelo_imagem: gpt-image-1
+  gerar_imagens: true
+  estilo_imagem: >-
+    foto de produto em fundo branco infinito, luz de estúdio suave,
+    peça impressa em 3D com acabamento limpo, sem texto, sem marca d'água
+
+# ---------- MakerWorld ----------
+makerworld:
+  ativo: true
+  resultados_por_termo: 10
