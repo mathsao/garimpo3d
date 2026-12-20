@@ -38,7 +38,25 @@
   .btn.sec{background:none;color:var(--txt);border:1px solid var(--line)}
   .thumbs{display:flex;gap:6px;margin:8px 0}.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
   .lic-ok{color:var(--ok)}.lic-no{color:var(--bad)}.lic-q{color:var(--warn)}
-  pre{white-space:pre-wrap;font:13px/1.5 inherit;color:#cfcdc8;margin:6px 0 0}
+  pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.55;color:#cfcdc8;margin:6px 0 0}
+  .anuncio{grid-column:1/-1}
+  .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;margin-top:12px}
+  @media(max-width:900px){.cols{grid-template-columns:1fr}}
+  .galeria .principal{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff}
+  .galeria .thumbs img{cursor:pointer}
+  h4{margin:16px 0 6px;font-size:13px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em;display:flex;gap:8px;align-items:center}
+  .ficha th{width:45%}
+  .abas{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px}
+  .aba{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:8px 12px;cursor:pointer;font:inherit}
+  .aba.on{color:var(--txt);border-color:var(--acc)}
+  .campo{margin-bottom:10px}.rot{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut);margin-bottom:3px}
+  .val{font-size:14px}.val.big{font-size:17px;font-weight:600;line-height:1.35}
+  .precos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .precos>div{background:#0c0d0f;border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:3px}
+  .precos b{font-size:17px;font-variant-numeric:tabular-nums}
+  .cp{background:none;border:1px solid var(--line);color:var(--acc);border-radius:6px;padding:1px 8px;font-size:11px;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500}
+  pre.desc{background:#0c0d0f;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:360px;overflow:auto}
+  .btn.sm{padding:5px 10px;font-size:12px;text-decoration:none}
   .hidden{display:none}
 </style>
 </head>
@@ -134,19 +152,69 @@ function fila() {
   if (!FILA.length) { el.innerHTML = `<div class="card"><h3>Nenhum rascunho ainda</h3><p class="mut sm">Rode o workflow <b>Gerar anúncios</b> no GitHub para criar rascunhos dos melhores nichos.</p>
     <a class="btn" href="https://github.com/${REPO}/actions/workflows/gerar.yml" target="_blank" rel="noopener">Abrir “Gerar anúncios”</a></div>`; return; }
   el.innerHTML = FILA.slice().reverse().map(r => {
+    const an = r.anuncios || Object.fromEntries(Object.entries(r.precos).map(([p,v]) => [p, {titulo: r.titulo, preco: v}]));
+    const f = r.ficha || {};
+    const plats = Object.keys(an);
     const pub = Object.entries(r.publicado||{}).map(([p,v]) => v.id ? `<div class="sm pos">✓ ${NOMES[p]}: ${v.link ? `<a href="${esc(v.link)}" target="_blank">${esc(v.id)}</a>` : esc(v.id)}</div>` : `<div class="sm neg">✗ ${NOMES[p]}: ${esc(v.erro)}</div>`).join('');
     const pend = r.status !== 'publicado';
-    return `<article class="card">
-      <div class="row"><span class="pill">${esc(r.status)}</span><code class="sm mut">${esc(r.id)}</code></div>
-      <h3 style="text-transform:none;margin-top:8px">${esc(r.titulo)}</h3>
-      <div class="thumbs">${(r.imagens||[]).map(i => `<img src="${esc(i)}" alt="">`).join('')}</div>
-      <table>${Object.entries(r.precos).map(([p,v]) => `<tr><td>${NOMES[p]}</td><td class="n">${R(v)}</td></tr>`).join('')}</table>
-      <details><summary>Títulos e descrição</summary><ol class="sm">${(r.titulos||[]).map(t => `<li>${esc(t)}</li>`).join('')}</ol><pre>${esc(r.descricao)}</pre></details>
-      ${(r.modelos||[]).length ? `<details><summary>Modelos 3D</summary>${r.modelos.map(m => `<div class="sm"><a href="${esc(m.link)}" target="_blank">${esc(m.titulo)}</a> · ${licenca(m)}</div>`).join('')}</details>` : ''}
-      <div style="margin-top:10px">${pub}</div>
-      ${pend ? `<div class="row" style="margin-top:12px;justify-content:flex-start"><button class="btn" onclick="aprovar('${esc(r.id)}')">Aprovar e publicar</button><span class="mut sm" id="ok-${esc(r.id)}"></span></div>` : ''}
+    const imgs = r.imagens || [];
+    const abas = plats.map((p,i) => `<button class="aba ${i?'':'on'}" onclick="abaPlat(this,'${esc(r.id)}','${p}')">${NOMES[p]}</button>`).join('');
+    const painelPlat = plats.map((p,i) => { const a = an[p]; return `<div class="plat ${i?'hidden':''}" data-r="${esc(r.id)}" data-p="${p}">
+      <div class="campo"><div class="rot">Título <span class="mut">(${a.titulo.length}/${a.limite_titulo||'—'} caracteres)</span><button class="cp" data-c="${esc(a.titulo)}">Copiar</button></div><div class="val big">${esc(a.titulo)}</div></div>
+      <div class="precos">
+        <div><span class="rot">Preço de venda</span><b>${R(a.preco)}</b><button class="cp" data-c="${Number(a.preco).toFixed(2).replace('.',',')}">Copiar</button></div>
+        ${a.preco_cheio_promocao ? `<div><span class="rot">Preço cheio (p/ 20% OFF)</span><b>${R(a.preco_cheio_promocao)}</b></div>` : ''}
+        ${a.preco_minimo ? `<div><span class="rot">Preço mínimo</span><b class="mut">${R(a.preco_minimo)}</b></div>` : ''}
+        ${a.lucro ? `<div><span class="rot">Seu lucro</span><b class="pos">${R(a.lucro.lucro)}</b><span class="sm mut">taxa ${R(a.lucro.taxa)} · imposto ${R(a.lucro.imposto)}</span></div>` : ''}
+        ${a.kit2 ? `<div><span class="rot">Kit 2 / Kit 3</span><b>${R(a.kit2)} / ${R(a.kit3)}</b></div>` : ''}
+      </div></div>`; }).join('');
+    const ficha = [['Material', f.material], ['Marca', f.marca], ['Condição', f.condicao], ['Estoque', f.estoque],
+      ['Prazo de fabricação', f.prazo_fabricacao_dias != null ? f.prazo_fabricacao_dias + ' dias' : null],
+      ['Peso embalado', f.peso_embalado_g != null ? f.peso_embalado_g + ' g' : null],
+      ['Embalagem (C × L × A)', f.dimensoes_cm ? f.dimensoes_cm.join(' × ') + ' cm' : null],
+      ['Cores', (r.cores||[]).join(', ')], ['Custo da peça', f.custo_peca != null ? R(f.custo_peca) : null]]
+      .filter(([,v]) => v !== null && v !== undefined && v !== '').map(([k,v]) => `<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('');
+    return `<article class="card anuncio">
+      <div class="row"><div><span class="pill">${esc(r.status)}</span> <span class="mut sm">${esc(r.termo)}</span></div><code class="sm mut">${esc(r.id)}</code></div>
+      <div class="cols">
+        <div>
+          <div class="galeria">${imgs.length ? `<img class="principal" src="${esc(imgs[0])}" alt="" id="g-${esc(r.id)}">
+            <div class="thumbs">${imgs.map(i => `<img src="${esc(i)}" alt="" onclick="document.getElementById('g-${esc(r.id)}').src=this.src">`).join('')}</div>
+            <div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap">${imgs.map((i,n) => `<a class="btn sec sm" href="${esc(i)}" download>Baixar foto ${n+1}</a>`).join('')}</div>`
+            : '<p class="mut sm">Sem fotos. Elas são geradas junto com o anúncio quando a chave da OpenAI está configurada.</p>'}</div>
+          <h4>Ficha técnica</h4><table class="ficha">${ficha}</table>
+          ${(r.palavras_chave||[]).length ? `<h4>Palavras-chave <button class="cp" data-c="${esc(r.palavras_chave.join(', '))}">Copiar</button></h4><p class="sm">${r.palavras_chave.map(esc).join(' · ')}</p>` : ''}
+          ${(r.modelos||[]).length ? `<h4>Modelos 3D</h4>${r.modelos.map(m => `<div class="sm"><a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.titulo)}</a> · ${licenca(m)}</div>`).join('')}` : ''}
+        </div>
+        <div>
+          <div class="abas">${abas}</div>${painelPlat}
+          ${(r.titulos||[]).length > 1 ? `<h4>Outras opções de título</h4>${r.titulos.slice(1).map(t => `<div class="campo"><div class="val">${esc(t)} <button class="cp" data-c="${esc(t)}">Copiar</button></div></div>`).join('')}` : ''}
+          <h4>Descrição <button class="cp" data-c="${esc(r.descricao)}">Copiar</button></h4>
+          <pre class="desc">${esc(r.descricao) || '<span class="mut">sem descrição</span>'}</pre>
+          <div style="margin-top:10px">${pub}</div>
+          <div class="row" style="margin-top:12px;justify-content:flex-start;gap:8px;flex-wrap:wrap">
+            ${pend ? `<button class="btn" onclick="aprovar('${esc(r.id)}')">Aprovar e publicar</button>` : ''}
+            <button class="btn sec" onclick="copiarTudo('${esc(r.id)}')">Copiar anúncio completo</button>
+            <span class="mut sm" id="ok-${esc(r.id)}"></span></div>
+        </div>
+      </div>
     </article>`;
   }).join('');
+}
+
+function abaPlat(btn, id, p) {
+  btn.parentNode.querySelectorAll('.aba').forEach(b => b.classList.toggle('on', b === btn));
+  document.querySelectorAll(`.plat[data-r="${id}"]`).forEach(d => d.classList.toggle('hidden', d.dataset.p !== p));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.cp'); if (!b) return;
+  navigator.clipboard?.writeText(b.dataset.c).then(() => { const t = b.textContent; b.textContent = 'Copiado ✓'; setTimeout(() => b.textContent = t, 1400); });
+});
+function copiarTudo(id) {
+  const r = FILA.find(x => x.id === id), f = r.ficha || {};
+  const txt = Object.entries(r.anuncios || {}).map(([p,a]) => `== ${NOMES[p]} ==\nTítulo: ${a.titulo}\nPreço: ${R(a.preco)}${a.preco_cheio_promocao ? `\nPreço cheio (p/ 20% OFF): ${R(a.preco_cheio_promocao)}` : ''}`).join('\n\n')
+    + `\n\n== Descrição ==\n${r.descricao}\n\n== Ficha ==\nMaterial: ${f.material}\nEstoque: ${f.estoque}\nPrazo: ${f.prazo_fabricacao_dias} dias\nPeso embalado: ${f.peso_embalado_g} g\nEmbalagem: ${(f.dimensoes_cm||[]).join(' x ')} cm\nCores: ${(r.cores||[]).join(', ')}\nPalavras-chave: ${(r.palavras_chave||[]).join(', ')}`;
+  navigator.clipboard?.writeText(txt).then(() => document.getElementById('ok-' + id).textContent = 'Anúncio copiado ✓');
 }
 
 function aprovar(id) {

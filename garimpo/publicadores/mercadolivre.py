@@ -43,7 +43,7 @@ def _subir_imagem(s, caminho: str) -> str:
 
 def publicar(cfg: dict, rascunho: dict) -> dict:
     s = _s()
-    titulo = rascunho["titulo"][:60]
+    titulo = rascunho.get("anuncios", {}).get("mercadolivre", {}).get("titulo") or rascunho["titulo"][:60]
     categoria = _categoria(s, titulo)
     fotos = [{"id": _subir_imagem(s, c)} for c in rascunho.get("imagens", [])]
     peca = rascunho["peca"]

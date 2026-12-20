@@ -1,1 +1,374 @@
-[]
+[
+ {
+  "id": "exemplob4dc",
+  "criado": "2026-12-20T01:02:24+00:00",
+  "termo": "luminária 3d",
+  "titulo": "Luminária Impressão 3D Resistente Decoração Presente",
+  "titulos": [
+   "Luminária Impressão 3D Resistente Decoração Presente",
+   "Luminária 3D Moderno Várias Cores Pronta Entrega",
+   "Kit Luminária Impresso em 3D Acabamento Premium"
+  ],
+  "descricao": "Luminária impresso em 3D com acabamento caprichado, pensado para durar.\n\n✔ Material: PLA de alta qualidade, resistente e leve\n✔ Feito sob encomenda, com conferência peça a peça\n✔ Embalagem reforçada para não quebrar no envio\n\nMEDIDAS APROXIMADAS\n15 × 12 × 8 cm (embalado)\n\nCORES\nPreto, branco, cinza e azul. Informe a cor no chat ao comprar.\n\nCUIDADOS\nEvite deixar no sol forte ou dentro do carro: o PLA deforma acima de 55 °C.\n\nPRAZO\nProduzimos em até 3 dias úteis e enviamos com rastreio.\n\n(Texto de exemplo. Com a chave da OpenAI, a IA escreve com as palavras dos anúncios que mais vendem.)",
+  "palavras_chave": [
+   "luminária",
+   "impressão 3d",
+   "decoração",
+   "presente",
+   "organização"
+  ],
+  "cores": [
+   "Preto",
+   "Branco",
+   "Cinza",
+   "Azul"
+  ],
+  "imagens": [
+   "data/imagens/exemplob4dc_1.jpg",
+   "data/imagens/exemplob4dc_2.jpg",
+   "data/imagens/exemplob4dc_3.jpg"
+  ],
+  "peca": {
+   "peso_g": 60,
+   "horas": 3.0,
+   "embalado_peso_g": 150,
+   "dimensoes_cm": [
+    15,
+    12,
+    8
+   ]
+  },
+  "ficha": {
+   "material": "PLA",
+   "marca": "Genérica",
+   "condicao": "Novo",
+   "estoque": 10,
+   "prazo_fabricacao_dias": 3,
+   "peso_embalado_g": 150,
+   "dimensoes_cm": [
+    15,
+    12,
+    8
+   ],
+   "custo_peca": 11.16
+  },
+  "anuncios": {
+   "shopee": {
+    "titulo": "Luminária Impressão 3D Resistente Decoração Presente",
+    "limite_titulo": 120,
+    "preco": 37.9,
+    "preco_cheio_promocao": 47.37,
+    "preco_minimo": 24.9,
+    "lucro": {
+     "preco": 37.9,
+     "taxa": 12.08,
+     "imposto": 2.27,
+     "custo": 11.16,
+     "lucro": 9.89,
+     "margem": 0.2608
+    },
+    "kit2": 59.9,
+    "kit3": 94.9
+   },
+   "tiktok": {
+    "titulo": "Luminária Impressão 3D Resistente Decoração Presente",
+    "limite_titulo": 255,
+    "preco": 33.9,
+    "preco_cheio_promocao": 42.37,
+    "preco_minimo": 22.9,
+    "lucro": {
+     "preco": 33.9,
+     "taxa": 9.42,
+     "imposto": 2.03,
+     "custo": 11.16,
+     "lucro": 8.79,
+     "margem": 0.2592
+    },
+    "kit2": 54.9,
+    "kit3": 73.9
+   },
+   "mercadolivre": {
+    "titulo": "Luminária Impressão 3D Resistente Decoração Presente",
+    "limite_titulo": 60,
+    "preco": 35.9,
+    "preco_cheio_promocao": 44.87,
+    "preco_minimo": 24.9,
+    "lucro": {
+     "preco": 35.9,
+     "taxa": 10.96,
+     "imposto": 2.15,
+     "custo": 11.16,
+     "lucro": 9.13,
+     "margem": 0.2542
+    },
+    "kit2": 57.9,
+    "kit3": 76.9
+   }
+  },
+  "precos": {
+   "shopee": 37.9,
+   "tiktok": 33.9,
+   "mercadolivre": 35.9
+  },
+  "modelos": [
+   {
+    "id": 0,
+    "titulo": "Luminária 3D (modelo exemplo 0)",
+    "link": "https://makerworld.com/pt",
+    "imagem": null,
+    "licenca": "Standard Digital File License",
+    "venda_permitida": false,
+    "downloads": 6666,
+    "impressoes": 2238,
+    "curtidas": 1047,
+    "autor": "Autor exemplo",
+    "exclusivo": false,
+    "termo": "luminária 3d"
+   },
+   {
+    "id": 1,
+    "titulo": "Luminária 3D (modelo exemplo 1)",
+    "link": "https://makerworld.com/pt",
+    "imagem": null,
+    "licenca": "Standard Digital File License",
+    "venda_permitida": false,
+    "downloads": 702,
+    "impressoes": 3288,
+    "curtidas": 1993,
+    "autor": "Autor exemplo",
+    "exclusivo": false,
+    "termo": "luminária 3d"
+   },
+   {
+    "id": 2,
+    "titulo": "Luminária 3D (modelo exemplo 2)",
+    "link": "https://makerworld.com/pt",
+    "imagem": null,
+    "licenca": "BY-SA",
+    "venda_permitida": true,
+    "downloads": 8896,
+    "impressoes": 2482,
+    "curtidas": 1316,
+    "autor": "Autor exemplo",
+    "exclusivo": false,
+    "termo": "luminária 3d"
+   },
+   {
+    "id": 3,
+    "titulo": "Luminária 3D (modelo exemplo 3)",
+    "link": "https://makerworld.com/pt",
+    "imagem": null,
+    "licenca": "BY",
+    "venda_permitida": true,
+    "downloads": 1891,
+    "impressoes": 3199,
+    "curtidas": 518,
+    "autor": "Autor exemplo",
+    "exclusivo": false,
+    "termo": "luminária 3d"
+   },
+   {
+    "id": 4,
+    "titulo": "Luminária 3D (modelo exemplo 4)",
+    "link": "https://makerworld.com/pt",
+    "imagem": null,
+    "licenca": "BY-SA",
+    "venda_permitida": true,
+    "downloads": 2825,
+    "impressoes": 2700,
+    "curtidas": 1264,
+    "autor": "Autor exemplo",
+    "exclusivo": false,
+    "termo": "luminária 3d"
+   }
+  ],
+  "status": "pendente",
+  "publicado": {}
+ },
+ {
+  "id": "exemplo5e96",
+  "criado": "2026-12-20T01:02:24+00:00",
+  "termo": "organizador de mesa 3d",
+  "titulo": "Organizador De Mesa Impressão 3D Resistente Decoração Presente",
+  "titulos": [
+   "Organizador De Mesa Impressão 3D Resistente Decoração Presente",
+   "Organizador De Mesa 3D Moderno Várias Cores Pronta Entrega",
+   "Kit Organizador De Mesa Impresso em 3D Acabamento Premium"
+  ],
+  "descricao": "Organizador De Mesa impresso em 3D com acabamento caprichado, pensado para durar.\n\n✔ Material: PLA de alta qualidade, resistente e leve\n✔ Feito sob encomenda, com conferência peça a peça\n✔ Embalagem reforçada para não quebrar no envio\n\nMEDIDAS APROXIMADAS\n15 × 12 × 8 cm (embalado)\n\nCORES\nPreto, branco, cinza e azul. Informe a cor no chat ao comprar.\n\nCUIDADOS\nEvite deixar no sol forte ou dentro do carro: o PLA deforma acima de 55 °C.\n\nPRAZO\nProduzimos em até 3 dias úteis e enviamos com rastreio.\n\n(Texto de exemplo. Com a chave da OpenAI, a IA escreve com as palavras dos anúncios que mais vendem.)",
+  "palavras_chave": [
+   "organizador de mesa",
+   "impressão 3d",
+   "decoração",
+   "presente",
+   "organização"
+  ],
+  "cores": [
+   "Preto",
+   "Branco",
+   "Cinza",
+   "Azul"
+  ],
+  "imagens": [
+   "data/imagens/exemplo5e96_1.jpg",
+   "data/imagens/exemplo5e96_2.jpg",
+   "data/imagens/exemplo5e96_3.jpg"
+  ],
+  "peca": {
+   "peso_g": 60,
+   "horas": 3.0,
+   "embalado_peso_g": 150,
+   "dimensoes_cm": [
+    15,
+    12,
+    8
+   ]
+  },
+  "ficha": {
+   "material": "PLA",
+   "marca": "Genérica",
+   "condicao": "Novo",
+   "estoque": 10,
+   "prazo_fabricacao_dias": 3,
+   "peso_embalado_g": 150,
+   "dimensoes_cm": [
+    15,
+    12,
+    8
+   ],
+   "custo_peca": 11.16
+  },
+  "anuncios": {
+   "shopee": {
+    "titulo": "Organizador De Mesa Impressão 3D Resistente Decoração Presente",
+    "limite_titulo": 120,
+    "preco": 37.9,
+    "preco_cheio_promocao": 47.37,
+    "preco_minimo": 24.9,
+    "lucro": {
+     "preco": 37.9,
+     "taxa": 12.08,
+     "imposto": 2.27,
+     "custo": 11.16,
+     "lucro": 9.89,
+     "margem": 0.2608
+    },
+    "kit2": 59.9,
+    "kit3": 94.9
+   },
+   "tiktok": {
+    "titulo": "Organizador De Mesa Impressão 3D Resistente Decoração Presente",
+    "limite_titulo": 255,
+    "preco": 33.9,
+    "preco_cheio_promocao": 42.37,
+    "preco_minimo": 22.9,
+    "lucro": {
+     "preco": 33.9,
+     "taxa": 9.42,
+     "imposto": 2.03,
+     "custo": 11.16,
+     "lucro": 8.79,
+     "margem": 0.2592
+    },
+    "kit2": 54.9,
+    "kit3": 73.9
+   },
+   "mercadolivre": {
+    "titulo": "Organizador De Mesa Impressão 3D Resistente Decoração",
+    "limite_titulo": 60,
+    "preco": 35.9,
+    "preco_cheio_promocao": 44.87,
+    "preco_minimo": 24.9,
+    "lucro": {
+     "preco": 35.9,
+     "taxa": 10.96,
+     "imposto": 2.15,
+     "custo": 11.16,
+     "lucro": 9.13,
+     "margem": 0.2542
+    },
+    "kit2": 57.9,
+    "kit3": 76.9
+   }
+  },
+  "precos": {
+   "shopee": 37.9,
+   "tiktok": 33.9,
+   "mercadolivre": 35.9
+  },
+  "modelos": [
+   {
+    "id": 0,
+    "titulo": "Organizador De Mesa 3D (modelo exemplo 0)",
+    "link": "https://makerworld.com/pt",
+    "imagem": null,
+    "licenca": "BY-NC-SA",
+    "venda_permitida": false,
+    "downloads": 1491,
+    "impressoes": 3668,
+    "curtidas": 117,
+    "autor": "Autor exemplo",
+    "exclusivo": false,
+    "termo": "organizador de mesa 3d"
+   },
+   {
+    "id": 1,
+    "titulo": "Organizador De Mesa 3D (modelo exemplo 1)",
+    "link": "https://makerworld.com/pt",
+    "imagem": null,
+    "licenca": "BY-NC",
+    "venda_permitida": false,
+    "downloads": 2679,
+    "impressoes": 3140,
+    "curtidas": 1275,
+    "autor": "Autor exemplo",
+    "exclusivo": false,
+    "termo": "organizador de mesa 3d"
+   },
+   {
+    "id": 2,
+    "titulo": "Organizador De Mesa 3D (modelo exemplo 2)",
+    "link": "https://makerworld.com/pt",
+    "imagem": null,
+    "licenca": "BY",
+    "venda_permitida": true,
+    "downloads": 1436,
+    "impressoes": 1164,
+    "curtidas": 917,
+    "autor": "Autor exemplo",
+    "exclusivo": false,
+    "termo": "organizador de mesa 3d"
+   },
+   {
+    "id": 3,
+    "titulo": "Organizador De Mesa 3D (modelo exemplo 3)",
+    "link": "https://makerworld.com/pt",
+    "imagem": null,
+    "licenca": "Standard Digital File License",
+    "venda_permitida": false,
+    "downloads": 8057,
+    "impressoes": 2536,
+    "curtidas": 915,
+    "autor": "Autor exemplo",
+    "exclusivo": false,
+    "termo": "organizador de mesa 3d"
+   },
+   {
+    "id": 4,
+    "titulo": "Organizador De Mesa 3D (modelo exemplo 4)",
+    "link": "https://makerworld.com/pt",
+    "imagem": null,
+    "licenca": "Standard Digital File License",
+    "venda_permitida": false,
+    "downloads": 4575,
+    "impressoes": 932,
+    "curtidas": 1556,
+    "autor": "Autor exemplo",
+    "exclusivo": false,
+    "termo": "organizador de mesa 3d"
+   }
+  ],
+  "status": "pendente",
+  "publicado": {}
+ }
+]

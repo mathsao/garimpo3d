@@ -59,7 +59,7 @@ class TikTok:
 
 def publicar(cfg: dict, rascunho: dict) -> dict:
     api = TikTok()
-    titulo = rascunho["titulo"][:255]
+    titulo = rascunho.get("anuncios", {}).get("tiktok", {}).get("titulo") or rascunho["titulo"][:255]
     cat = api.chamar("POST", "/product/202309/categories/recommend",
                      {"product_title": titulo})["leaf_category_id"]
     imagens = []

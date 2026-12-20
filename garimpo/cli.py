@@ -77,6 +77,65 @@ def garimpar(cfg: dict, coletar=None, buscar_modelos=None) -> dict:
 
 
 # ------------------------------------------------------------------ gerar
+LIMITE_TITULO = {"shopee": 120, "mercadolivre": 60, "tiktok": 255}
+
+
+def cortar_titulo(t: str, limite: int) -> str:
+    """Corta no último espaço antes do limite, sem deixar palavra pela metade."""
+    if len(t) <= limite:
+        return t
+    return t[:limite].rsplit(" ", 1)[0].rstrip(" -|,")
+
+
+def montar_rascunho(cfg: dict, rid: str, t: dict, texto: dict, imagens: list[str]) -> dict:
+    """Anúncio completo, com os campos que cada plataforma pede."""
+    from .taxas import lucro
+
+    pub = cfg["publicacao"]
+    peca = t["peca"]
+    anuncios = {}
+    for plat, v in t["precos"].items():
+        preco = v["sugerido"]
+        anuncios[plat] = {
+            "titulo": cortar_titulo(texto["titulos"][0], LIMITE_TITULO[plat]),
+            "limite_titulo": LIMITE_TITULO[plat],
+            "preco": preco,
+            # preço "cheio" para colocar 20% OFF em promoção e ainda vender pelo sugerido
+            "preco_cheio_promocao": round(preco / 0.8, 2),
+            "preco_minimo": v["minimo"],
+            "lucro": lucro(cfg, plat, preco, t["custo_peca"]),
+            "kit2": v["kit2"],
+            "kit3": v["kit3"],
+        }
+    return {
+        "id": rid,
+        "criado": _agora(),
+        "termo": t["termo"],
+        "titulo": texto["titulos"][0],
+        "titulos": texto["titulos"],
+        "descricao": texto["descricao"],
+        "palavras_chave": texto.get("palavras_chave", []),
+        "cores": texto.get("cores_sugeridas", []),
+        "imagens": imagens,
+        "peca": peca,
+        "ficha": {
+            "material": "PLA",
+            "marca": pub["marca"],
+            "condicao": "Novo",
+            "estoque": pub["estoque_inicial"],
+            "prazo_fabricacao_dias": pub["prazo_fabricacao_dias"],
+            "peso_embalado_g": peca["embalado_peso_g"],
+            "dimensoes_cm": peca["dimensoes_cm"],
+            "custo_peca": t["custo_peca"],
+        },
+        "anuncios": anuncios,
+        "precos": {p: v["preco"] for p, v in anuncios.items()},
+        "modelos": t["modelos"][:5],
+        "status": "pendente",
+        "publicado": {},
+    }
+
+
 def gerar(cfg: dict, top: int = 3, termos: list[str] | None = None, com_ia: bool = True) -> list[dict]:
     from .anuncio import gerar_imagens, gerar_texto
 
@@ -90,22 +149,7 @@ def gerar(cfg: dict, top: int = 3, termos: list[str] | None = None, com_ia: bool
         texto = gerar_texto(cfg, t["termo"], concorrentes) if com_ia else {
             "titulos": [t["termo"].title()], "descricao": "", "palavras_chave": [], "cores_sugeridas": []}
         imagens = gerar_imagens(cfg, rid, t["termo"]) if com_ia and cfg["ia"]["gerar_imagens"] else []
-        rascunho = {
-            "id": rid,
-            "criado": _agora(),
-            "termo": t["termo"],
-            "titulo": texto["titulos"][0],
-            "titulos": texto["titulos"],
-            "descricao": texto["descricao"],
-            "palavras_chave": texto.get("palavras_chave", []),
-            "cores": texto.get("cores_sugeridas", []),
-            "imagens": imagens,
-            "peca": t["peca"],
-            "precos": {p: v["sugerido"] for p, v in t["precos"].items()},
-            "modelos": t["modelos"][:5],
-            "status": "pendente",
-            "publicado": {},
-        }
+        rascunho = montar_rascunho(cfg, rid, t, texto, imagens)
         fila.append(rascunho)
         novos.append(rascunho)
         print(f"Rascunho {rid}: {rascunho['titulo']}")
@@ -167,6 +211,53 @@ def demo(cfg: dict) -> None:
     out = garimpar(cfg, coletar=falso, buscar_modelos=modelos)
     out["demo"] = True
     _salvar(GARIMPO, out)
+
+    # dois rascunhos de exemplo, com imagens provisórias, para ver o anúncio completo
+    fila = []
+    for t in out["termos"][:2]:
+        rid = "exemplo" + hashlib.sha1(t["termo"].encode()).hexdigest()[:4]
+        nome = t["termo"].replace(" impressão 3d", "").replace(" 3d", "").title()
+        texto = {
+            "titulos": [f"{nome} Impressão 3D Resistente Decoração Presente",
+                        f"{nome} 3D Moderno Várias Cores Pronta Entrega",
+                        f"Kit {nome} Impresso em 3D Acabamento Premium"],
+            "descricao": (
+                f"{nome} impresso em 3D com acabamento caprichado, pensado para durar.\n\n"
+                "✔ Material: PLA de alta qualidade, resistente e leve\n"
+                "✔ Feito sob encomenda, com conferência peça a peça\n"
+                "✔ Embalagem reforçada para não quebrar no envio\n\n"
+                "MEDIDAS APROXIMADAS\n"
+                f"{t['peca']['dimensoes_cm'][0]} × {t['peca']['dimensoes_cm'][1]} × {t['peca']['dimensoes_cm'][2]} cm (embalado)\n\n"
+                "CORES\nPreto, branco, cinza e azul. Informe a cor no chat ao comprar.\n\n"
+                "CUIDADOS\nEvite deixar no sol forte ou dentro do carro: o PLA deforma acima de 55 °C.\n\n"
+                f"PRAZO\nProduzimos em até {cfg['publicacao']['prazo_fabricacao_dias']} dias úteis e enviamos com rastreio.\n\n"
+                "(Texto de exemplo. Com a chave da OpenAI, a IA escreve com as palavras dos anúncios que mais vendem.)"),
+            "palavras_chave": [nome.lower(), "impressão 3d", "decoração", "presente", "organização"],
+            "cores_sugeridas": ["Preto", "Branco", "Cinza", "Azul"],
+        }
+        fila.append(montar_rascunho(cfg, rid, t, texto, _imagens_exemplo(rid, nome)))
+    _salvar(FILA, fila)
+
+
+def _imagens_exemplo(rid: str, nome: str) -> list[str]:
+    """Imagens provisórias (não são do produto), só para o painel ter o que mostrar."""
+    from PIL import Image, ImageDraw
+
+    pasta = DADOS / "imagens"
+    pasta.mkdir(parents=True, exist_ok=True)
+    cores = [(255, 122, 26), (62, 207, 142), (138, 180, 255)]
+    caminhos = []
+    for i, cor in enumerate(cores):
+        img = Image.new("RGB", (800, 800), (245, 244, 240))
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle((220, 260 + i * 20, 580, 560), 40, fill=cor)
+        d.ellipse((330, 160, 470, 300), fill=tuple(int(c * .8) for c in cor))
+        d.text((40, 40), f"IMAGEM DE EXEMPLO {i + 1}/3", fill=(90, 90, 90))
+        d.text((40, 740), nome, fill=(60, 60, 60))
+        arq = pasta / f"{rid}_{i + 1}.jpg"
+        img.save(arq, quality=85)
+        caminhos.append(f"data/imagens/{arq.name}")
+    return caminhos
 
 
 def main():

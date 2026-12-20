@@ -54,7 +54,7 @@ class Shopee:
 
 def publicar(cfg: dict, rascunho: dict) -> dict:
     api = Shopee()
-    titulo = rascunho["titulo"][:120]
+    titulo = rascunho.get("anuncios", {}).get("shopee", {}).get("titulo") or rascunho["titulo"][:120]
     cat = api.chamar("GET", "/api/v2/product/category_recommend",
                      params={"item_name": titulo})["category_id"][0]
     imagens = []
