@@ -8,6 +8,9 @@ on:
       termos:
         description: "Ou termos específicos, separados por vírgula"
         default: ""
+      oportunidades:
+        description: "Ou IDs de produtos garimpados (botão Criar anúncio do painel)"
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -25,10 +28,11 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Gerar anúncios
-        run: python -m garimpo.cli gerar --top "$TOP" --termos "$TERMOS"
+        run: python -m garimpo.cli gerar --top "$TOP" --termos "$TERMOS" --oportunidades "$OPS"
         env:
           TOP: ${{ inputs.top }}
           TERMOS: ${{ inputs.termos }}
+          OPS: ${{ inputs.oportunidades }}
           SHOPEE_AFILIADO_APP_ID: ${{ secrets.SHOPEE_AFILIADO_APP_ID }}
           SHOPEE_AFILIADO_SECRET: ${{ secrets.SHOPEE_AFILIADO_SECRET }}
           SHOPEE_PARTNER_ID: ${{ secrets.SHOPEE_PARTNER_ID }}

@@ -14,7 +14,7 @@ import random
 from datetime import datetime, timezone
 
 from . import DADOS, carregar_config
-from .analise import analisar_termo, tendencia
+from .analise import analisar_termo, oportunidades, tendencia
 from .coletores import PLATAFORMAS, makerworld
 
 GARIMPO = DADOS / "garimpo.json"
@@ -72,7 +72,11 @@ def garimpar(cfg: dict, coletar=None, buscar_modelos=None) -> dict:
     coletar = coletar or _coletar_padrao
     buscar_modelos = buscar_modelos or _modelos_padrao
     historico = _ler(HISTORICO, {})
-    termos = []
+    termos, ops = [], []
+    try:
+        por_produto = json.loads((COLETA / "makerworld_por_produto.json").read_text(encoding="utf-8"))["produtos"]
+    except FileNotFoundError:
+        por_produto = {}
     for termo in cfg["termos_busca"]:
         print(f"== {termo}")
         coletado = {}
@@ -91,6 +95,9 @@ def garimpar(cfg: dict, coletar=None, buscar_modelos=None) -> dict:
             except Exception as e:
                 print(f"[makerworld] falhou: {e}")
         analise = analisar_termo(cfg, termo, coletado, modelos)
+        todos = [i for itens in coletado.values() for i in itens]
+        ops_termo = oportunidades(cfg, termo, todos, modelos, analise["custo_peca"], por_produto)
+        ops.extend(ops_termo[:15])
         vendas = sum(p.get("vendas_total", 0) for p in analise["plataformas"].values())
         analise["tendencia_7d"] = tendencia(historico, termo, vendas)
         historico.setdefault(termo, []).append({"data": _agora()[:10], "vendas": vendas})
@@ -100,7 +107,8 @@ def garimpar(cfg: dict, coletar=None, buscar_modelos=None) -> dict:
     fontes = {}
     for f in COLETA.glob("*.json") if COLETA.exists() else []:
         fontes[f.stem] = json.loads(f.read_text(encoding="utf-8")).get("coletado")
-    saida = {"atualizado": _agora(), "termos": termos, "coletas_navegador": fontes,
+    ops.sort(key=lambda o: o["pontos"], reverse=True)
+    saida = {"atualizado": _agora(), "termos": termos, "oportunidades": ops, "coletas_navegador": fontes,
              "config": {"custos": cfg["custos"], "taxas": cfg["taxas"]}}
     _salvar(GARIMPO, saida)
     _salvar(HISTORICO, historico)
@@ -168,11 +176,14 @@ def montar_rascunho(cfg: dict, rid: str, t: dict, texto: dict, imagens: list[str
     }
 
 
-def gerar(cfg: dict, top: int = 3, termos: list[str] | None = None, com_ia: bool = True) -> list[dict]:
+def gerar(cfg: dict, top: int = 3, termos: list[str] | None = None, com_ia: bool = True,
+          oportunidades_ids: list[str] | None = None) -> list[dict]:
     from .anuncio import gerar_imagens, gerar_texto
 
     garimpo = _ler(GARIMPO, {"termos": []})
     fila = _ler(FILA, [])
+    if oportunidades_ids:
+        return _gerar_de_oportunidades(cfg, garimpo, fila, oportunidades_ids, com_ia)
     escolhidos = [t for t in garimpo["termos"] if not termos or t["termo"] in termos][:top]
     novos = []
     for t in escolhidos:
@@ -185,6 +196,35 @@ def gerar(cfg: dict, top: int = 3, termos: list[str] | None = None, com_ia: bool
         fila.append(rascunho)
         novos.append(rascunho)
         print(f"Rascunho {rid}: {rascunho['titulo']}")
+    _salvar(FILA, fila)
+    if not cfg["publicacao"]["exige_aprovacao"] and novos:
+        publicar(cfg, [r["id"] for r in novos])
+    return novos
+
+
+def _gerar_de_oportunidades(cfg, garimpo, fila, ids, com_ia):
+    """Anúncio a partir de um produto garimpado: usa o título dele como referência e o arquivo casado."""
+    from .anuncio import gerar_imagens, gerar_texto
+
+    termos = {t["termo"]: t for t in garimpo["termos"]}
+    novos = []
+    for op in [o for o in garimpo.get("oportunidades", []) if o["id"] in ids]:
+        t = termos[op["termo"]]
+        rid = hashlib.sha1(f"{op['id']}{_agora()}".encode()).hexdigest()[:10]
+        referencia = [op["produto"]["titulo"]] + [
+            i["titulo"] for p in t["plataformas"].values() for i in p.get("top", [])]
+        nome = op["modelo"]["titulo"] if op.get("modelo") else op["produto"]["titulo"]
+        texto = gerar_texto(cfg, nome, referencia) if com_ia else {
+            "titulos": [op["produto"]["titulo"]], "descricao": "", "palavras_chave": [], "cores_sugeridas": []}
+        imagens = gerar_imagens(cfg, rid, nome) if com_ia and cfg["ia"]["gerar_imagens"] else []
+        r = montar_rascunho(cfg, rid, t, texto, imagens)
+        r["oportunidade"] = op["id"]
+        r["referencia"] = op["produto"]
+        r["arquivo_3d"] = op.get("modelo")
+        r["modelos"] = [m for m in [op.get("modelo")] + op.get("alternativas", []) if m]
+        fila.append(r)
+        novos.append(r)
+        print(f"Rascunho {rid}: {r['titulo']}")
     _salvar(FILA, fila)
     if not cfg["publicacao"]["exige_aprovacao"] and novos:
         publicar(cfg, [r["id"] for r in novos])
@@ -299,6 +339,7 @@ def main():
     g = sub.add_parser("gerar")
     g.add_argument("--top", type=int, default=3)
     g.add_argument("--termos", default="")
+    g.add_argument("--oportunidades", default="")
     p = sub.add_parser("publicar")
     p.add_argument("--ids", required=True)
     sub.add_parser("demo")
@@ -307,7 +348,8 @@ def main():
     if a.cmd == "garimpar":
         garimpar(cfg)
     elif a.cmd == "gerar":
-        gerar(cfg, a.top, [t.strip() for t in a.termos.split(",") if t.strip()] or None)
+        gerar(cfg, a.top, [t.strip() for t in a.termos.split(",") if t.strip()] or None,
+              oportunidades_ids=[o.strip() for o in a.oportunidades.split(",") if o.strip()] or None)
     elif a.cmd == "publicar":
         publicar(cfg, [i.strip() for i in a.ids.split(",") if i.strip()])
     elif a.cmd == "demo":

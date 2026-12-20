@@ -103,3 +103,116 @@ def tendencia(historico: dict, termo: str, vendas_agora: int) -> float | None:
     if not base["vendas"]:
         return None
     return round((vendas_agora - base["vendas"]) / base["vendas"], 3)
+
+
+# ------------------------------------------------------------------ oportunidades
+import math
+import re
+import unicodedata
+from urllib.parse import quote
+
+IGNORAR = set("""para com sem de da do das dos em no na nos nas e ou a o as os um uma uns umas
+impressao impresso impressa 3d kit cor cores preto preta branco branca azul rosa verde vermelho
+novo nova promocao frete gratis envio pronta entrega unidade unidades pecas peca modelo
+universal decorativo decorativa decoracao personalizado personalizada""".split())
+
+
+def _tokens(texto: str) -> set[str]:
+    t = unicodedata.normalize("NFKD", texto.lower()).encode("ascii", "ignore").decode()
+    palavras = re.findall(r"[a-z0-9]+", t)
+    return {p.rstrip("s") for p in palavras if len(p) > 2 and p not in IGNORAR}
+
+
+def casar_modelo(titulo: str, modelos: list[dict]) -> tuple[dict | None, float]:
+    """Acha o modelo do MakerWorld mais parecido com o anúncio (por palavras do título)."""
+    alvo = _tokens(titulo)
+    melhor, nota = None, 0.0
+    for m in modelos:
+        tm = _tokens(m.get("titulo", ""))
+        if not alvo or not tm:
+            continue
+        comum = len(alvo & tm)
+        s = comum / len(alvo | tm) + 0.1 * comum
+        if s > nota:
+            melhor, nota = m, s
+    return (melhor, round(nota, 2)) if nota >= 0.2 else (None, round(nota, 2))
+
+
+def busca_makerworld(titulo: str) -> str:
+    palavras = [p for p in re.findall(r"\w+", titulo.lower()) if p not in IGNORAR and len(p) > 2][:4]
+    return "https://makerworld.com/pt/search/models?keyword=" + quote(" ".join(palavras))
+
+
+MARCAS = ["hello kitty", "harry potter", "pokemon", "pokémon", "gengar", "charizard", "pikachu", "gta",
+          "naruto", "itachi", "luffy", "one piece", "marvel", "homem aranha", "homem-aranha", "spider",
+          "batman", "deadpool", "homem de ferro", "disney", "mickey", "stitch", "star wars", "patolino",
+          "hollow knight", "chanel", "nike", "adidas", "playstation", "xbox", "nintendo", "mario",
+          "palmeiras", "corinthians", "flamengo", "são paulo", "santos", "vasco", "grêmio", "cruzeiro",
+          "sculpy", "dragon ball", "goku", "minecraft", "sonic", "barbie", "lego"]
+
+
+# peças para impressora, eletrônicos e itens que não são objetos impressos
+NAO_IMPRESSO = re.compile(r"\b(5v|m[oó]dulos?|led 001|bambu ?lab|impressora 3d|a[cç]o inox|acr[ií]lico|metal|madeira|pl[aá]stico)\b", re.I)
+
+
+def eh_impresso_3d(i: dict) -> bool:
+    t = i["titulo"].lower()
+    if NAO_IMPRESSO.search(t):
+        return False
+    loja = (i.get("loja") or "").lower()
+    return bool(re.search(r"\b3d\b", t)) or "3d" in loja or "impress" in loja
+
+
+def marca_registrada(texto: str) -> str | None:
+    t = texto.lower()
+    return next((m for m in MARCAS if m in t), None)
+
+
+def confianca(sim: float) -> str:
+    return "alta" if sim >= 0.9 else "média" if sim >= 0.5 else "baixa"
+
+
+def oportunidades(cfg: dict, termo: str, itens: list[dict], modelos: list[dict], custo: float,
+                  por_produto: dict | None = None) -> list[dict]:
+    """Cada anúncio real de peça impressa em 3D vira uma oportunidade: o produto, o arquivo e o lucro."""
+    from .coletores.makerworld import _permite_venda
+
+    por_produto = por_produto or {}
+    vistos, ops = set(), []
+    for i in sorted(itens, key=lambda x: x["vendas"], reverse=True):
+        chave = i["titulo"].lower()[:45]
+        if chave in vistos or i["preco"] <= 0 or not eh_impresso_3d(i):
+            continue
+        vistos.add(chave)
+        candidatos = (por_produto.get(i["id"]) or {}).get("modelos") or modelos
+        for m in candidatos:
+            m.setdefault("venda_permitida", _permite_venda(m.get("licenca")))
+        modelo, sim = casar_modelo(i["titulo"], candidatos)
+        alternativas = [m for m in candidatos if m is not modelo][:4]
+        ganhos = {p: lucro(cfg, p, i["preco"], custo) for p in PLATS_PRECO}
+        margem = ganhos["mercadolivre" if i["plataforma"] == "mercadolivre" else "shopee"]["margem"]
+        marca = marca_registrada(i["titulo"]) or (marca_registrada(modelo["titulo"]) if modelo else None)
+        pontos = (
+            min(math.log10(i["vendas"] + 1) / 4, 1) * 45
+            + max(0, min(margem / 0.4, 1)) * 25
+            + {"alta": 20, "média": 12, "baixa": 4}[confianca(sim)] * (1 if modelo else 0)
+            + (10 if modelo and modelo.get("venda_permitida") else 0)
+            - (25 if marca else 0)
+        )
+        ops.append({
+            "id": f"{i['plataforma'][:2]}-{i['id']}",
+            "termo": termo,
+            "produto": {k: i.get(k) for k in ("id", "plataforma", "titulo", "preco", "vendas", "loja",
+                                                 "link", "imagem", "anuncio_pago")},
+            "modelo": modelo,
+            "confianca": confianca(sim) if modelo else None,
+            "similaridade": sim,
+            "alternativas": alternativas,
+            "buscar_modelo": busca_makerworld(i["titulo"]),
+            "marca_registrada": marca,
+            "custo": custo,
+            "lucro_no_preco_dele": ganhos,
+            "preco_sugerido": {p: preco_sugerido(cfg, p, custo) for p in PLATS_PRECO},
+            "pontos": max(0, round(pontos)),
+        })
+    return ops

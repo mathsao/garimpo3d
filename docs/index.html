@@ -3,260 +3,369 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garimpo3D — painel</title>
+<title>Garimpo3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0f1012;--card:#17191c;--line:#2a2d32;--txt:#e9e7e2;--mut:#8d9097;
-        --acc:#ff7a1a;--ok:#3ecf8e;--warn:#f5b83d;--bad:#ff5d5d;--r:10px}
+  :root{
+    --bg:#F5F6F4; --sup:#FFFFFF; --tinta:#15181C; --mut:#6A7077; --linha:#E2E5E1;
+    --acento:#0F766E; --ok:#15803D; --aviso:#A16207; --ruim:#B91C1C; --r:12px;
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif}
-  header{padding:22px 28px;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:baseline;flex-wrap:wrap}
-  h1{margin:0;font-size:22px;letter-spacing:-.02em}
-  h1 b{color:var(--acc)}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--tinta);font:15px/1.5 "Instrument Sans",ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  a{color:inherit}
+  button,select,input{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+
+  header{position:sticky;top:0;z-index:5;background:rgba(245,246,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+  .barra{max-width:1120px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:20px}
+  .marca{font-weight:700;font-size:18px;letter-spacing:-.01em;margin-right:auto}
+  .marca span{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acento);margin-right:8px;vertical-align:1px}
+  nav{display:flex;gap:4px}
+  nav button{background:none;border:0;padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--mut);font-weight:500}
+  nav button[aria-current="true"]{color:var(--tinta);background:var(--sup);box-shadow:0 0 0 1px var(--linha)}
+
+  main{max-width:1120px;margin:auto;padding:28px 20px 80px}
+  h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:0 0 6px;font-weight:700}
+  .sub{color:var(--mut);margin:0 0 22px;max-width:68ch}
   .mut{color:var(--mut)} .sm{font-size:13px}
-  nav{display:flex;gap:6px;margin-left:auto}
-  nav button{background:none;border:1px solid var(--line);color:var(--txt);padding:7px 14px;border-radius:99px;cursor:pointer;font:inherit}
-  nav button.on{background:var(--acc);border-color:var(--acc);color:#111;font-weight:600}
-  main{padding:22px 28px;max-width:1280px;margin:auto}
-  .aviso{background:#2b2213;border:1px solid #5a4319;color:#f3d39a;padding:10px 14px;border-radius:var(--r);margin-bottom:18px}
-  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr))}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;overflow-x:auto;min-width:0}
-  .card h3{margin:0 0 4px;font-size:16px;text-transform:capitalize}
-  .nota{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
-  .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;border:1px solid var(--line)}
-  .aberto{color:var(--ok);border-color:#24553f}.disputado{color:var(--warn);border-color:#5a4a1f}.dominado{color:var(--bad);border-color:#5c2a2a}
-  table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-  th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
-  th{color:var(--mut);font-weight:500}
-  td.n,th.n{text-align:right;white-space:nowrap}
-  .pos{color:var(--ok)} .neg{color:var(--bad)}
-  details{margin-top:10px} summary{cursor:pointer;color:var(--acc);font-size:13px}
-  a{color:#8ab4ff}
-  .row{display:flex;gap:14px;align-items:center;justify-content:space-between}
-  input{background:#0c0d0f;border:1px solid var(--line);color:var(--txt);padding:8px 10px;border-radius:8px;font:inherit;width:120px}
-  label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
-  .btn{background:var(--acc);color:#111;border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;font:inherit}
-  .btn.sec{background:none;color:var(--txt);border:1px solid var(--line)}
-  .thumbs{display:flex;gap:6px;margin:8px 0}.thumbs img{width:84px;height:84px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
-  .lic-ok{color:var(--ok)}.lic-no{color:var(--bad)}.lic-q{color:var(--warn)}
-  pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.55;color:#cfcdc8;margin:6px 0 0}
-  .anuncio{grid-column:1/-1}
-  .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;margin-top:12px}
-  @media(max-width:900px){.cols{grid-template-columns:1fr}}
-  .galeria .principal{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#fff}
-  .galeria .thumbs img{cursor:pointer}
-  h4{margin:16px 0 6px;font-size:13px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.04em;display:flex;gap:8px;align-items:center}
-  .ficha th{width:45%}
-  .abas{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px}
-  .aba{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:8px 12px;cursor:pointer;font:inherit}
-  .aba.on{color:var(--txt);border-color:var(--acc)}
-  .campo{margin-bottom:10px}.rot{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut);margin-bottom:3px}
-  .val{font-size:14px}.val.big{font-size:17px;font-weight:600;line-height:1.35}
-  .precos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-  .precos>div{background:#0c0d0f;border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:3px}
-  .precos b{font-size:17px;font-variant-numeric:tabular-nums}
-  .cp{background:none;border:1px solid var(--line);color:var(--acc);border-radius:6px;padding:1px 8px;font-size:11px;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:500}
-  pre.desc{background:#0c0d0f;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:360px;overflow:auto}
-  .btn.sm{padding:5px 10px;font-size:12px;text-decoration:none}
-  .prods{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-  .prod{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start;font-size:13px}
-  .prod img,.semimg{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#fff;display:block}
-  .aviso.info{background:#132029;border-color:#1f3d52;color:#bcd9ee}
-  .hidden{display:none}
+  .hidden{display:none!important}
+
+  .filtros{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:16px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid var(--linha);background:var(--sup);border-radius:99px;padding:5px 12px;cursor:pointer;font-size:14px;text-transform:capitalize}
+  .chip[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+  .check{display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer;color:var(--mut)}
+  .check input{accent-color:var(--acento)}
+  select{border:1px solid var(--linha);background:var(--sup);border-radius:8px;padding:6px 10px;font-size:14px}
+  .contagem{margin-left:auto;font-size:14px;color:var(--mut)}
+
+  .lista{display:flex;flex-direction:column;gap:12px}
+  .op{background:var(--sup);border:1px solid var(--linha);border-radius:var(--r);padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr) 220px;gap:18px;align-items:center}
+  .par{display:flex;align-items:center}
+  .par figure{margin:0;position:relative}
+  .par img,.par .vazio{width:96px;height:96px;object-fit:cover;border-radius:10px;display:block;background:#EEF0ED;border:1px solid var(--linha)}
+  .par .vazio{display:grid;place-items:center;color:var(--mut);font-size:12px;text-align:center;padding:6px;text-decoration:underline}
+  .par figcaption{position:absolute;left:6px;bottom:6px;background:rgba(21,24,28,.78);color:#fff;font-size:11px;padding:1px 6px;border-radius:5px}
+  .fio{width:34px;height:2px;background:var(--acento);position:relative;flex:none}
+  .fio.media{background:repeating-linear-gradient(90deg,var(--acento) 0 5px,transparent 5px 9px)}
+  .fio.baixa{background:repeating-linear-gradient(90deg,#B9BFBA 0 3px,transparent 3px 8px)}
+  .fio::before,.fio::after{content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--acento)}
+  .fio.baixa::before,.fio.baixa::after{background:#B9BFBA}
+  .fio::before{left:-4px}.fio::after{right:-4px}
+
+  .info{min-width:0}
+  .titulo{font-weight:600;font-size:16px;line-height:1.35;text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .titulo:hover{text-decoration:underline}
+  .linha{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;color:var(--mut);margin-top:3px}
+  .linha b{color:var(--tinta);font-weight:600}
+  .arquivo{margin-top:8px;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+  .arquivo a{font-weight:500}
+  .tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+  .tag.ok{color:var(--ok)} .tag.aviso{color:var(--aviso)} .tag.ruim{color:var(--ruim)} .tag.neutra{color:var(--mut)}
+
+  .lucro{text-align:right}
+  .lucro .valor{font-size:24px;font-weight:700;letter-spacing:-.01em}
+  .lucro .valor.neg{color:var(--ruim)}
+  .lucro .rot{font-size:12.5px;color:var(--mut);line-height:1.3}
+  .acoes{display:flex;gap:6px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+  .btn{border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;background:var(--acento);color:#fff;text-decoration:none;font-size:14px;white-space:nowrap}
+  .btn.sec{background:var(--sup);color:var(--tinta);box-shadow:inset 0 0 0 1px var(--linha);font-weight:500}
+  .btn.peq{padding:5px 10px;font-size:13px}
+
+  .mais{grid-column:1/-1;border-top:1px solid var(--linha);padding-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .mais h3{font-size:13px;font-weight:600;margin:0 0 8px;color:var(--mut)}
+  .alts{display:flex;gap:10px;flex-wrap:wrap}
+  .alt{width:120px;font-size:12px;line-height:1.3;text-decoration:none}
+  .alt img{width:120px;height:90px;object-fit:cover;border-radius:8px;border:1px solid var(--linha);display:block;margin-bottom:4px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--linha)}
+  th{color:var(--mut);font-weight:500} td.n,th.n{text-align:right;white-space:nowrap}
+  .pos{color:var(--ok)} .neg{color:var(--ruim)}
+
+  .vazio-lista{background:var(--sup);border:1px dashed var(--linha);border-radius:var(--r);padding:28px;text-align:center;color:var(--mut)}
+  .nota-rodape{margin-top:28px;font-size:13px;color:var(--mut);max-width:80ch}
+  details.nichos{margin-top:28px}
+  details.nichos summary{cursor:pointer;font-weight:600}
+
+  .anuncio{background:var(--sup);border:1px solid var(--linha);border-radius:var(--r);padding:18px;margin-bottom:14px}
+  .cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;margin-top:12px}
+  .galeria .principal{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--linha);background:#fff}
+  .thumbs{display:flex;gap:6px;margin:8px 0}.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--linha);cursor:pointer}
+  .abas{display:flex;gap:2px;border-bottom:1px solid var(--linha);margin-bottom:12px}
+  .aba{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:8px 12px;cursor:pointer}
+  .aba[aria-selected="true"]{color:var(--tinta);border-color:var(--acento)}
+  .campo{margin-bottom:12px}.rot2{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--mut);margin-bottom:2px}
+  .grande{font-size:17px;font-weight:600;line-height:1.35}
+  .precos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+  .precos>div{border:1px solid var(--linha);border-radius:8px;padding:10px}
+  .precos b{display:block;font-size:17px}
+  .cp{background:none;border:0;color:var(--acento);cursor:pointer;font-size:12.5px;font-weight:600;padding:0}
+  pre.desc{white-space:pre-wrap;font:inherit;font-size:14px;background:var(--bg);border-radius:8px;padding:12px;max-height:340px;overflow:auto;margin:4px 0 0}
+  h4{font-size:13px;font-weight:600;color:var(--mut);margin:16px 0 6px;display:flex;gap:10px;align-items:center}
+
+  .calc{background:var(--sup);border:1px solid var(--linha);border-radius:var(--r);padding:20px;max-width:640px}
+  .campos{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  label.in{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+  label.in input{border:1px solid var(--linha);border-radius:8px;padding:8px 10px;width:130px;background:var(--bg)}
+
+  @media (max-width:860px){
+    .op{grid-template-columns:auto minmax(0,1fr)}
+    .lucro{grid-column:1/-1;text-align:left;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .acoes{margin:0 0 0 auto}
+    .mais,.cols{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    .op{grid-template-columns:1fr}
+    .par img,.par .vazio{width:84px;height:84px}
+    .barra{flex-wrap:wrap;gap:8px}
+    h1{font-size:23px}
+  }
+  @media (prefers-reduced-motion:no-preference){ .mais{animation:abre .18s ease-out} @keyframes abre{from{opacity:0;transform:translateY(-4px)}} }
 </style>
 </head>
 <body>
 <header>
-  <h1>Garimpo<b>3D</b></h1>
-  <span class="mut sm" id="atualizado">carregando…</span>
-  <nav>
-    <button data-aba="nichos" class="on">Nichos</button>
-    <button data-aba="fila">Anúncios</button>
-    <button data-aba="calc">Calculadora</button>
-  </nav>
+  <div class="barra">
+    <div class="marca"><span></span>Garimpo3D</div>
+    <nav aria-label="Seções">
+      <button data-aba="garimpo" aria-current="true">Garimpar</button>
+      <button data-aba="anuncios">Anúncios</button>
+      <button data-aba="calc">Calculadora</button>
+    </nav>
+  </div>
 </header>
+
 <main>
-  <div id="aviso"></div>
-  <section id="nichos" class="grid"></section>
-  <section id="fila" class="grid hidden"></section>
+  <section id="garimpo">
+    <h1>O que imprimir agora</h1>
+    <p class="sub" id="sub">Peças impressas em 3D que já vendem, ao lado do arquivo para imprimir e de quanto você ganha.</p>
+    <div class="filtros"><div class="chips" id="chips" role="group" aria-label="Nicho"></div></div>
+    <div class="filtros">
+      <label class="check"><input type="checkbox" id="f-mesmo"> Só arquivo parecido</label>
+      <label class="check"><input type="checkbox" id="f-licenca"> Só licença que permite vender</label>
+      <label class="check"><input type="checkbox" id="f-marca" checked> Esconder personagens e marcas</label>
+      <select id="ordem" aria-label="Ordenar">
+        <option value="pontos">Melhores primeiro</option>
+        <option value="vendas">Mais vendidos</option>
+        <option value="lucro">Maior lucro</option>
+      </select>
+      <span class="contagem" id="contagem"></span>
+    </div>
+    <div class="lista" id="lista"></div>
+    <p class="nota-rodape" id="rodape"></p>
+    <details class="nichos">
+      <summary>Resumo por nicho</summary>
+      <div id="nichos" style="margin-top:12px;overflow-x:auto"></div>
+    </details>
+  </section>
+
+  <section id="anuncios" class="hidden">
+    <h1>Seus anúncios</h1>
+    <p class="sub">Revise, copie ou aprove. Aprovar publica na Shopee, no Mercado Livre e no TikTok Shop.</p>
+    <div id="fila"></div>
+  </section>
+
   <section id="calc" class="hidden">
-    <div class="card" style="max-width:720px">
-      <h3>Quanto cobrar</h3>
-      <p class="mut sm">Seus custos vêm do <code>config.yaml</code>. Informe a peça:</p>
-      <div class="row" style="justify-content:flex-start;flex-wrap:wrap">
-        <label>Peso (g)<input id="c-peso" type="number" value="60"></label>
-        <label>Tempo (h)<input id="c-horas" type="number" value="3" step="0.25"></label>
-        <label>Peças no kit<input id="c-kit" type="number" value="1" min="1" max="5"></label>
+    <h1>Quanto cobrar</h1>
+    <p class="sub">Informe a peça. O custo usa o seu filamento, energia e desgaste definidos no config.yaml.</p>
+    <div class="calc">
+      <div class="campos">
+        <label class="in">Peso (g)<input id="c-peso" type="number" value="60" min="1"></label>
+        <label class="in">Tempo (h)<input id="c-horas" type="number" value="3" step="0.25" min="0"></label>
+        <label class="in">Peças no kit<input id="c-kit" type="number" value="1" min="1" max="5"></label>
       </div>
-      <div id="c-saida" style="margin-top:14px"></div>
+      <div id="c-saida"></div>
     </div>
   </section>
 </main>
+
 <script>
-const REPO = (() => { // mathsao.github.io/garimpo3d -> mathsao/garimpo3d
-  const m = location.hostname.match(/^(.+)\.github\.io$/);
-  return m ? `${m[1]}/${location.pathname.split('/')[1]}` : 'mathsao/garimpo3d';
-})();
-const R = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
-const P = v => (v*100).toFixed(0) + '%';
+const REPO = (() => { const m = location.hostname.match(/^(.+)\.github\.io$/); return m ? `${m[1]}/${location.pathname.split('/')[1]}` : 'mathsao/garimpo3d'; })();
+const R = v => 'R$ ' + Number(v || 0).toFixed(2).replace('.', ',');
+const N = v => Number(v || 0).toLocaleString('pt-BR');
 const NOMES = {shopee:'Shopee', tiktok:'TikTok Shop', mercadolivre:'Mercado Livre'};
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let G = null, FILA = [];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let G = null, FILA = [], nicho = 'todos', aberto = null;
 
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
-  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
-  ['nichos','fila','calc'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== b.dataset.aba));
+  document.querySelectorAll('nav button').forEach(x => x.setAttribute('aria-current', x === b));
+  ['garimpo','anuncios','calc'].forEach(id => document.getElementById(id).classList.toggle('hidden', id !== b.dataset.aba));
 });
 
 async function carregar() {
   const pegar = async u => { try { const r = await fetch(u + '?t=' + Date.now()); return r.ok ? r.json() : null; } catch { return null; } };
-  G = await pegar('data/garimpo.json');
-  FILA = (await pegar('data/fila.json')) || [];
-  if (!G) { document.getElementById('atualizado').textContent = 'ainda sem dados — rode o garimpo'; return; }
-  document.getElementById('atualizado').textContent = 'atualizado em ' + new Date(G.atualizado).toLocaleString('pt-BR');
-  const cn = G.coletas_navegador || {};
-  if (!G.demo && Object.keys(cn).length) document.getElementById('aviso').innerHTML = `<div class="aviso info">Dados reais. ${Object.entries(cn).map(([f,d]) => `${f === 'mercadolivre' ? 'Mercado Livre' : f === 'makerworld' ? 'MakerWorld' : f}: coletado em ${new Date(d).toLocaleString('pt-BR')}`).join(' · ')}. Shopee entra quando as chaves de afiliado forem cadastradas. No Mercado Livre, as vendas são o mínimo mostrado no anúncio (ex.: “+100 vendidos”).</div>`;
-  if (G.demo) document.getElementById('aviso').innerHTML = '<div class="aviso">Dados de exemplo (inventados). Configure as chaves e rode o garimpo para ver dados reais.</div>';
-  nichos(); fila(); calc();
+  [G, FILA] = await Promise.all([pegar('data/garimpo.json'), pegar('data/fila.json')]);
+  FILA = FILA || [];
+  if (!G) { document.getElementById('lista').innerHTML = '<div class="vazio-lista">Ainda não há garimpo. Rode “Garimpar” na aba Actions do GitHub.</div>'; return; }
+  const quando = new Date(G.atualizado).toLocaleString('pt-BR', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'});
+  document.getElementById('sub').textContent = `Peças impressas em 3D que já vendem, ao lado do arquivo para imprimir e de quanto você ganha. Atualizado em ${quando}.`;
+  chips(); garimpo(); nichos(); fila(); calc();
+  document.getElementById('rodape').textContent = 'Os produtos são anúncios reais do Mercado Livre; a Shopee entra quando as chaves de afiliado forem cadastradas. Vendas são o mínimo que o anúncio mostra (ex.: “+1.000 vendidos”). O arquivo é o modelo do MakerWorld com o título mais parecido: confira as duas fotos antes de imprimir. O lucro é quanto sobra vendendo pelo mesmo preço do concorrente, já descontados taxa, imposto, embalagem e custo da peça.';
 }
 
-function licenca(m) {
-  const cls = m.venda_permitida === true ? 'lic-ok' : m.venda_permitida === false ? 'lic-no' : 'lic-q';
-  const txt = m.venda_permitida === true ? 'permite venda' : m.venda_permitida === false ? 'não permite venda' : 'conferir';
-  return `<span class="${cls}">${esc(m.licenca)} · ${txt}</span>`;
+function chips() {
+  const termos = ['todos', ...G.termos.map(t => t.termo)];
+  document.getElementById('chips').innerHTML = termos.map(t => `<button class="chip" aria-pressed="${t === nicho}" data-t="${esc(t)}">${esc(t === 'todos' ? 'Todos' : t.replace(/ impressão 3d| 3d/g, ''))}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => { nicho = c.dataset.t; chips(); garimpo(); });
+}
+['f-mesmo','f-licenca','f-marca','ordem'].forEach(id => document.getElementById(id).onchange = () => garimpo());
+
+const lucroRef = o => o.lucro_no_preco_dele[o.produto.plataforma] || o.lucro_no_preco_dele.shopee;
+
+function filtrar() {
+  let ops = (G.oportunidades || []).slice();
+  if (nicho !== 'todos') ops = ops.filter(o => o.termo === nicho);
+  if (document.getElementById('f-mesmo').checked) ops = ops.filter(o => o.modelo && o.confianca !== 'baixa');
+  if (document.getElementById('f-licenca').checked) ops = ops.filter(o => o.modelo && o.modelo.venda_permitida);
+  if (document.getElementById('f-marca').checked) ops = ops.filter(o => !o.marca_registrada);
+  const ord = document.getElementById('ordem').value;
+  ops.sort((a, b) => ord === 'vendas' ? b.produto.vendas - a.produto.vendas : ord === 'lucro' ? lucroRef(b).lucro - lucroRef(a).lucro : b.pontos - a.pontos);
+  return ops;
 }
 
-function nichos() {
-  document.getElementById('nichos').innerHTML = G.termos.map(t => {
-    const plats = Object.entries(t.plataformas).filter(([,v]) => v.anuncios);
-    const sit = plats.map(([,v]) => v.nicho?.situacao).find(Boolean) || 'sem dados';
-    const tend = t.tendencia_7d == null ? '' : `<span class="${t.tendencia_7d >= 0 ? 'pos':'neg'} sm">${t.tendencia_7d >= 0 ? '▲':'▼'} ${P(Math.abs(t.tendencia_7d))} em 7 dias</span>`;
-    const precos = Object.entries(t.precos).map(([p,v]) => `<tr><td>${NOMES[p]}</td><td class="n">${R(v.sugerido)}</td>
-      <td class="n ${v.lucro_sugerido.lucro>=0?'pos':'neg'}">${R(v.lucro_sugerido.lucro)}</td><td class="n mut">${R(v.minimo)}</td>
-      <td class="n mut">${R(v.kit2)} / ${R(v.kit3)}</td></tr>`).join('');
-    const mercado = plats.map(([p,v]) => `<tr><td>${NOMES[p]}</td><td class="n">${v.anuncios}</td><td class="n">${R(v.preco_mediano)}</td>
-      <td class="n">${v.vendas_total.toLocaleString('pt-BR')}</td><td class="n">${P(v.concentracao_top3)}</td>
-      <td class="n ${v.lucro_no_preco_mediano.lucro>=0?'pos':'neg'}">${R(v.lucro_no_preco_mediano.lucro)}</td></tr>`).join('');
-    const top = plats.flatMap(([p,v]) => v.top.slice(0,8).map(i => ({...i, p}))).sort((a,b) => b.vendas-a.vendas).slice(0,8)
-      .map(i => `<div class="prod">${i.imagem ? `<a href="${esc(i.link)}" target="_blank" rel="noopener"><img src="${esc(i.imagem)}" alt="" loading="lazy"></a>` : '<div class="semimg"></div>'}
-      <div><a href="${esc(i.link)}" target="_blank" rel="noopener">${esc(i.titulo)}</a>
-      <div class="sm mut">${NOMES[i.p]}${i.loja ? ' · ' + esc(i.loja) : ''}${i.anuncio_pago ? ' · <span class="lic-q">anúncio pago</span>' : ''}</div>
-      <div class="sm"><b>${R(i.preco)}</b> · ${i.vendas ? '+' + i.vendas.toLocaleString('pt-BR') + ' vendidos' : 'sem vendas informadas'}</div></div></div>`).join('');
-    const modelos = (t.modelos||[]).map(m => `<div class="prod">${m.imagem ? `<a href="${esc(m.link)}" target="_blank" rel="noopener"><img src="${esc(m.imagem)}" alt="" loading="lazy"></a>` : '<div class="semimg"></div>'}
-      <div><a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.titulo)}</a>
-      <div class="sm">${licenca(m)}</div>
-      <div class="sm mut">${(m.downloads||0).toLocaleString('pt-BR')} downloads · ${(m.impressoes||0).toLocaleString('pt-BR')} impressões${m.autor ? ' · ' + esc(m.autor) : ''}</div></div></div>`).join('');
-    return `<article class="card">
-      <div class="row"><div><h3>${esc(t.termo)}</h3><span class="pill ${sit}">${sit}</span> ${tend}</div>
-      <div class="nota">${t.nota.toFixed(1)}</div></div>
-      <p class="mut sm">Custo da peça: <b style="color:var(--txt)">${R(t.custo_peca)}</b> (${t.peca.peso_g} g · ${t.peca.horas} h)</p>
-      <table><tr><th>Preço sugerido</th><th class="n">Preço</th><th class="n">Lucro</th><th class="n">Mínimo</th><th class="n">Kit 2 / 3</th></tr>${precos}</table>
-      ${mercado ? `<details open><summary>Mercado</summary><table><tr><th></th><th class="n">Anúncios</th><th class="n">Mediana</th><th class="n">Vendas</th><th class="n">Top 3 lojas</th><th class="n">Seu lucro na mediana</th></tr>${mercado}</table></details>` : '<p class="mut sm">Sem dados de mercado ainda.</p>'}
-      ${top ? `<details open><summary>Mais vendidos (anúncios reais)</summary><div class="prods">${top}</div></details>` : ''}
-      ${modelos ? `<details><summary>Modelos no MakerWorld (${t.modelos.length})</summary><div class="prods">${modelos}</div></details>` : ''}
-    </article>`;
-  }).join('') || '<p class="mut">Nenhum termo analisado.</p>';
+function tagLicenca(m) {
+  if (!m) return '';
+  if (m.venda_permitida === true) return '<span class="tag ok">pode vender</span>';
+  if (m.venda_permitida === false) return '<span class="tag ruim">licença não permite vender</span>';
+  return '<span class="tag aviso">conferir licença</span>';
 }
+const tagConf = c => c === 'alta' ? '<span class="tag ok">muito parecido</span>' : c === 'média' ? '<span class="tag aviso">parecido</span>' : '<span class="tag neutra">pouco parecido</span>';
 
-function fila() {
-  const el = document.getElementById('fila');
-  if (!FILA.length) { el.innerHTML = `<div class="card"><h3>Nenhum rascunho ainda</h3><p class="mut sm">Rode o workflow <b>Gerar anúncios</b> no GitHub para criar rascunhos dos melhores nichos.</p>
-    <a class="btn" href="https://github.com/${REPO}/actions/workflows/gerar.yml" target="_blank" rel="noopener">Abrir “Gerar anúncios”</a></div>`; return; }
-  el.innerHTML = FILA.slice().reverse().map(r => {
-    const an = r.anuncios || Object.fromEntries(Object.entries(r.precos).map(([p,v]) => [p, {titulo: r.titulo, preco: v}]));
-    const f = r.ficha || {};
-    const plats = Object.keys(an);
-    const pub = Object.entries(r.publicado||{}).map(([p,v]) => v.id ? `<div class="sm pos">✓ ${NOMES[p]}: ${v.link ? `<a href="${esc(v.link)}" target="_blank">${esc(v.id)}</a>` : esc(v.id)}</div>` : `<div class="sm neg">✗ ${NOMES[p]}: ${esc(v.erro)}</div>`).join('');
-    const pend = r.status !== 'publicado';
-    const imgs = r.imagens || [];
-    const abas = plats.map((p,i) => `<button class="aba ${i?'':'on'}" onclick="abaPlat(this,'${esc(r.id)}','${p}')">${NOMES[p]}</button>`).join('');
-    const painelPlat = plats.map((p,i) => { const a = an[p]; return `<div class="plat ${i?'hidden':''}" data-r="${esc(r.id)}" data-p="${p}">
-      <div class="campo"><div class="rot">Título <span class="mut">(${a.titulo.length}/${a.limite_titulo||'—'} caracteres)</span><button class="cp" data-c="${esc(a.titulo)}">Copiar</button></div><div class="val big">${esc(a.titulo)}</div></div>
-      <div class="precos">
-        <div><span class="rot">Preço de venda</span><b>${R(a.preco)}</b><button class="cp" data-c="${Number(a.preco).toFixed(2).replace('.',',')}">Copiar</button></div>
-        ${a.preco_cheio_promocao ? `<div><span class="rot">Preço cheio (p/ 20% OFF)</span><b>${R(a.preco_cheio_promocao)}</b></div>` : ''}
-        ${a.preco_minimo ? `<div><span class="rot">Preço mínimo</span><b class="mut">${R(a.preco_minimo)}</b></div>` : ''}
-        ${a.lucro ? `<div><span class="rot">Seu lucro</span><b class="pos">${R(a.lucro.lucro)}</b><span class="sm mut">taxa ${R(a.lucro.taxa)} · imposto ${R(a.lucro.imposto)}</span></div>` : ''}
-        ${a.kit2 ? `<div><span class="rot">Kit 2 / Kit 3</span><b>${R(a.kit2)} / ${R(a.kit3)}</b></div>` : ''}
-      </div></div>`; }).join('');
-    const ficha = [['Material', f.material], ['Marca', f.marca], ['Condição', f.condicao], ['Estoque', f.estoque],
-      ['Prazo de fabricação', f.prazo_fabricacao_dias != null ? f.prazo_fabricacao_dias + ' dias' : null],
-      ['Peso embalado', f.peso_embalado_g != null ? f.peso_embalado_g + ' g' : null],
-      ['Embalagem (C × L × A)', f.dimensoes_cm ? f.dimensoes_cm.join(' × ') + ' cm' : null],
-      ['Cores', (r.cores||[]).join(', ')], ['Custo da peça', f.custo_peca != null ? R(f.custo_peca) : null]]
-      .filter(([,v]) => v !== null && v !== undefined && v !== '').map(([k,v]) => `<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('');
-    return `<article class="card anuncio">
-      <div class="row"><div><span class="pill">${esc(r.status)}</span> <span class="mut sm">${esc(r.termo)}</span></div><code class="sm mut">${esc(r.id)}</code></div>
-      <div class="cols">
-        <div>
-          <div class="galeria">${imgs.length ? `<img class="principal" src="${esc(imgs[0])}" alt="" id="g-${esc(r.id)}">
-            <div class="thumbs">${imgs.map(i => `<img src="${esc(i)}" alt="" onclick="document.getElementById('g-${esc(r.id)}').src=this.src">`).join('')}</div>
-            <div class="row" style="justify-content:flex-start;gap:8px;flex-wrap:wrap">${imgs.map((i,n) => `<a class="btn sec sm" href="${esc(i)}" download>Baixar foto ${n+1}</a>`).join('')}</div>`
-            : '<p class="mut sm">Sem fotos. Elas são geradas junto com o anúncio quando a chave da OpenAI está configurada.</p>'}</div>
-          <h4>Ficha técnica</h4><table class="ficha">${ficha}</table>
-          ${(r.palavras_chave||[]).length ? `<h4>Palavras-chave <button class="cp" data-c="${esc(r.palavras_chave.join(', '))}">Copiar</button></h4><p class="sm">${r.palavras_chave.map(esc).join(' · ')}</p>` : ''}
-          ${(r.modelos||[]).length ? `<h4>Modelos 3D</h4>${r.modelos.map(m => `<div class="sm"><a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.titulo)}</a> · ${licenca(m)}</div>`).join('')}` : ''}
-        </div>
-        <div>
-          <div class="abas">${abas}</div>${painelPlat}
-          ${(r.titulos||[]).length > 1 ? `<h4>Outras opções de título</h4>${r.titulos.slice(1).map(t => `<div class="campo"><div class="val">${esc(t)} <button class="cp" data-c="${esc(t)}">Copiar</button></div></div>`).join('')}` : ''}
-          <h4>Descrição <button class="cp" data-c="${esc(r.descricao)}">Copiar</button></h4>
-          <pre class="desc">${esc(r.descricao) || '<span class="mut">sem descrição</span>'}</pre>
-          <div style="margin-top:10px">${pub}</div>
-          <div class="row" style="margin-top:12px;justify-content:flex-start;gap:8px;flex-wrap:wrap">
-            ${pend ? `<button class="btn" onclick="aprovar('${esc(r.id)}')">Aprovar e publicar</button>` : ''}
-            <button class="btn sec" onclick="copiarTudo('${esc(r.id)}')">Copiar anúncio completo</button>
-            <span class="mut sm" id="ok-${esc(r.id)}"></span></div>
+function garimpo() {
+  const ops = filtrar();
+  document.getElementById('contagem').textContent = `${ops.length} ${ops.length === 1 ? 'produto' : 'produtos'}`;
+  if (!ops.length) { document.getElementById('lista').innerHTML = '<div class="vazio-lista">Nenhum produto com esses filtros. Desmarque um filtro ou escolha outro nicho.</div>'; return; }
+  document.getElementById('lista').innerHTML = ops.map(o => {
+    const p = o.produto, m = o.modelo, l = lucroRef(o);
+    const fio = !m ? 'baixa' : o.confianca === 'alta' ? '' : o.confianca === 'média' ? 'media' : 'baixa';
+    return `<article class="op">
+      <div class="par">
+        <figure><a href="${esc(p.link)}" target="_blank" rel="noopener">${p.imagem ? `<img src="${esc(p.imagem)}" alt="Produto à venda" loading="lazy">` : '<div class="vazio">sem foto</div>'}</a><figcaption>à venda</figcaption></figure>
+        <div class="fio ${fio}"></div>
+        <figure>${m ? `<a href="${esc(m.link)}" target="_blank" rel="noopener"><img src="${esc(m.imagem)}" alt="Arquivo 3D" loading="lazy"></a>` : `<a class="vazio" href="${esc(o.buscar_modelo)}" target="_blank" rel="noopener">buscar arquivo</a>`}<figcaption>arquivo</figcaption></figure>
+      </div>
+      <div class="info">
+        <a class="titulo" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.titulo)}</a>
+        <div class="linha"><b>${R(p.preco)}</b><span>${p.vendas ? '+' + N(p.vendas) + ' vendidos' : 'sem vendas informadas'}</span><span>${NOMES[p.plataforma] || p.plataforma}${p.loja ? ', ' + esc(p.loja) : ''}</span>${o.marca_registrada ? `<span class="tag ruim">marca ou personagem: ${esc(o.marca_registrada)}</span>` : ''}</div>
+        <div class="arquivo">${m ? `Arquivo: <a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.titulo)}</a> ${tagConf(o.confianca)} ${tagLicenca(m)}` : `<span class="mut">Nenhum arquivo parecido. <a href="${esc(o.buscar_modelo)}" target="_blank" rel="noopener">Buscar no MakerWorld</a></span>`}</div>
+      </div>
+      <div class="lucro">
+        <div><div class="valor ${l.lucro < 0 ? 'neg' : ''}">${R(l.lucro)}</div><div class="rot">de lucro por venda<br>no preço dele</div></div>
+        <div class="acoes">
+          <button class="btn sec peq" onclick="alternar('${esc(o.id)}')" aria-expanded="${aberto === o.id}">Detalhes</button>
+          <button class="btn peq" onclick="criar('${esc(o.id)}')">Criar anúncio</button>
         </div>
       </div>
+      ${aberto === o.id ? detalhes(o) : ''}
+      <div class="sm mut" id="ok-${esc(o.id)}" style="grid-column:1/-1;display:none"></div>
     </article>`;
   }).join('');
 }
 
-function abaPlat(btn, id, p) {
-  btn.parentNode.querySelectorAll('.aba').forEach(b => b.classList.toggle('on', b === btn));
-  document.querySelectorAll(`.plat[data-r="${id}"]`).forEach(d => d.classList.toggle('hidden', d.dataset.p !== p));
+function detalhes(o) {
+  const linhas = Object.keys(NOMES).map(pl => { const g = o.lucro_no_preco_dele[pl], s = o.preco_sugerido[pl];
+    return `<tr><td>${NOMES[pl]}</td><td class="n ${g.lucro < 0 ? 'neg' : 'pos'}">${R(g.lucro)}</td><td class="n">${R(s)}</td></tr>`; }).join('');
+  const alts = (o.alternativas || []).map(a => `<a class="alt" href="${esc(a.link)}" target="_blank" rel="noopener"><img src="${esc(a.imagem)}" alt="" loading="lazy">${esc(a.titulo.slice(0, 48))}<br>${tagLicenca(a)}</a>`).join('');
+  return `<div class="mais">
+    <div><h3>Lucro em cada plataforma</h3>
+      <table><tr><th></th><th class="n">No preço dele (${R(o.produto.preco)})</th><th class="n">Preço para 25% de margem</th></tr>${linhas}</table>
+      <p class="sm mut">Custo estimado da peça: ${R(o.custo)}. Ajuste peso e tempo em config.yaml para ficar exato.</p></div>
+    <div><h3>Outros arquivos parecidos</h3><div class="alts">${alts || '<span class="sm mut">Nenhum.</span>'}</div>
+      <p class="sm"><a href="${esc(o.buscar_modelo)}" target="_blank" rel="noopener">Buscar mais no MakerWorld</a></p></div>
+  </div>`;
 }
-document.addEventListener('click', e => {
-  const b = e.target.closest('.cp'); if (!b) return;
-  navigator.clipboard?.writeText(b.dataset.c).then(() => { const t = b.textContent; b.textContent = 'Copiado ✓'; setTimeout(() => b.textContent = t, 1400); });
-});
-function copiarTudo(id) {
-  const r = FILA.find(x => x.id === id), f = r.ficha || {};
-  const txt = Object.entries(r.anuncios || {}).map(([p,a]) => `== ${NOMES[p]} ==\nTítulo: ${a.titulo}\nPreço: ${R(a.preco)}${a.preco_cheio_promocao ? `\nPreço cheio (p/ 20% OFF): ${R(a.preco_cheio_promocao)}` : ''}`).join('\n\n')
-    + `\n\n== Descrição ==\n${r.descricao}\n\n== Ficha ==\nMaterial: ${f.material}\nEstoque: ${f.estoque}\nPrazo: ${f.prazo_fabricacao_dias} dias\nPeso embalado: ${f.peso_embalado_g} g\nEmbalagem: ${(f.dimensoes_cm||[]).join(' x ')} cm\nCores: ${(r.cores||[]).join(', ')}\nPalavras-chave: ${(r.palavras_chave||[]).join(', ')}`;
-  navigator.clipboard?.writeText(txt).then(() => document.getElementById('ok-' + id).textContent = 'Anúncio copiado ✓');
+function alternar(id) { aberto = aberto === id ? null : id; garimpo(); }
+
+function criar(id) {
+  navigator.clipboard?.writeText(id).catch(() => {});
+  const el = document.getElementById('ok-' + id);
+  el.style.display = 'block';
+  el.textContent = `Código ${id} copiado. Na página que abriu, cole no campo “IDs de produtos garimpados” e clique em Run workflow. Em uns 2 minutos o anúncio aparece na aba Anúncios.`;
+  window.open(`https://github.com/${REPO}/actions/workflows/gerar.yml`, '_blank', 'noopener');
 }
 
+function nichos() {
+  const linhas = G.termos.map(t => { const ml = t.plataformas.mercadolivre || Object.values(t.plataformas)[0] || {};
+    return `<tr><td style="text-transform:capitalize">${esc(t.termo)}</td><td class="n">${t.nota.toFixed(1)}</td><td>${esc(ml.nicho?.situacao || '—')}</td><td class="n">${R(ml.preco_mediano)}</td><td class="n">${N(ml.vendas_total)}</td><td class="n">${R(t.custo_peca)}</td></tr>`; }).join('');
+  document.getElementById('nichos').innerHTML = `<table><tr><th>Nicho</th><th class="n">Nota</th><th>Concorrência</th><th class="n">Preço típico</th><th class="n">Vendas somadas</th><th class="n">Custo da peça</th></tr>${linhas}</table>`;
+}
+
+function fila() {
+  const el = document.getElementById('fila');
+  if (!FILA.length) { el.innerHTML = `<div class="vazio-lista">Nenhum anúncio ainda. Em Garimpar, clique em <b>Criar anúncio</b> no produto que quiser.</div>`; return; }
+  el.innerHTML = FILA.slice().reverse().map(r => {
+    const an = r.anuncios || {}, f = r.ficha || {}, plats = Object.keys(an), imgs = r.imagens || [];
+    const pub = Object.entries(r.publicado || {}).map(([p, v]) => v.id ? `<div class="sm pos">Publicado no ${NOMES[p]}: ${v.link ? `<a href="${esc(v.link)}" target="_blank">${esc(v.id)}</a>` : esc(v.id)}</div>` : `<div class="sm neg">${NOMES[p]}: ${esc(v.erro)}</div>`).join('');
+    const abas = plats.map((p, i) => `<button class="aba" role="tab" aria-selected="${!i}" onclick="abaPlat(this,'${esc(r.id)}','${p}')">${NOMES[p]}</button>`).join('');
+    const paineis = plats.map((p, i) => { const a = an[p]; return `<div class="plat ${i ? 'hidden' : ''}" data-r="${esc(r.id)}" data-p="${p}">
+      <div class="campo"><div class="rot2">Título, ${a.titulo.length} de ${a.limite_titulo} caracteres <button class="cp" data-c="${esc(a.titulo)}">Copiar</button></div><div class="grande">${esc(a.titulo)}</div></div>
+      <div class="precos"><div><span class="sm mut">Preço</span><b>${R(a.preco)}</b><button class="cp" data-c="${Number(a.preco).toFixed(2).replace('.', ',')}">Copiar</button></div>
+        <div><span class="sm mut">Preço cheio para 20% OFF</span><b>${R(a.preco_cheio_promocao)}</b></div>
+        <div><span class="sm mut">Seu lucro</span><b class="pos">${R(a.lucro?.lucro)}</b></div>
+        <div><span class="sm mut">Kit 2 e kit 3</span><b>${R(a.kit2)}, ${R(a.kit3)}</b></div></div></div>`; }).join('');
+    const ficha = [['Material', f.material], ['Estoque', f.estoque], ['Prazo de fabricação', f.prazo_fabricacao_dias != null ? f.prazo_fabricacao_dias + ' dias' : ''], ['Peso embalado', f.peso_embalado_g != null ? f.peso_embalado_g + ' g' : ''], ['Embalagem', f.dimensoes_cm ? f.dimensoes_cm.join(' × ') + ' cm' : ''], ['Cores', (r.cores || []).join(', ')]]
+      .filter(([, v]) => v).map(([k, v]) => `<tr><th>${k}</th><td>${esc(v)}</td></tr>`).join('');
+    const arq = r.arquivo_3d;
+    return `<article class="anuncio">
+      <div class="sm mut">${esc(r.status)}, código ${esc(r.id)}</div>
+      <div class="cols">
+        <div>
+          <div class="galeria">${imgs.length ? `<img class="principal" src="${esc(imgs[0])}" alt="" id="g-${esc(r.id)}"><div class="thumbs">${imgs.map(i => `<img src="${esc(i)}" alt="" onclick="document.getElementById('g-${esc(r.id)}').src=this.src">`).join('')}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">${imgs.map((i, n) => `<a class="btn sec peq" href="${esc(i)}" download>Baixar foto ${n + 1}</a>`).join('')}</div>` : '<p class="sm mut">As fotos são geradas com a chave da OpenAI.</p>'}</div>
+          ${arq ? `<h4>Arquivo para imprimir</h4><p class="sm"><a href="${esc(arq.link)}" target="_blank" rel="noopener">${esc(arq.titulo)}</a> ${tagLicenca(arq)}</p>` : ''}
+          ${r.referencia ? `<h4>Produto de referência</h4><p class="sm"><a href="${esc(r.referencia.link)}" target="_blank" rel="noopener">${esc(r.referencia.titulo)}</a>, ${R(r.referencia.preco)}</p>` : ''}
+          <h4>Ficha técnica</h4><table>${ficha}</table>
+        </div>
+        <div>
+          <div class="abas" role="tablist">${abas}</div>${paineis}
+          <h4>Descrição <button class="cp" data-c="${esc(r.descricao)}">Copiar</button></h4>
+          <pre class="desc">${esc(r.descricao) || 'Sem descrição.'}</pre>
+          ${pub}
+          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;align-items:center">
+            ${r.status !== 'publicado' ? `<button class="btn" onclick="aprovar('${esc(r.id)}')">Aprovar e publicar</button>` : ''}
+            <button class="btn sec" onclick="copiarTudo('${esc(r.id)}')">Copiar anúncio completo</button>
+            <span class="sm mut" id="okf-${esc(r.id)}"></span></div>
+        </div>
+      </div></article>`;
+  }).join('');
+}
+function abaPlat(btn, id, p) {
+  btn.parentNode.querySelectorAll('.aba').forEach(b => b.setAttribute('aria-selected', b === btn));
+  document.querySelectorAll(`.plat[data-r="${id}"]`).forEach(d => d.classList.toggle('hidden', d.dataset.p !== p));
+}
+document.addEventListener('click', e => { const b = e.target.closest('.cp'); if (!b) return;
+  navigator.clipboard?.writeText(b.dataset.c).then(() => { const t = b.textContent; b.textContent = 'Copiado'; setTimeout(() => b.textContent = t, 1200); }); });
+function copiarTudo(id) {
+  const r = FILA.find(x => x.id === id), f = r.ficha || {};
+  const txt = Object.entries(r.anuncios || {}).map(([p, a]) => `${NOMES[p]}\nTítulo: ${a.titulo}\nPreço: ${R(a.preco)}`).join('\n\n')
+    + `\n\nDescrição\n${r.descricao}\n\nMaterial: ${f.material}\nPeso embalado: ${f.peso_embalado_g} g\nEmbalagem: ${(f.dimensoes_cm || []).join(' x ')} cm\nCores: ${(r.cores || []).join(', ')}`;
+  navigator.clipboard?.writeText(txt).then(() => document.getElementById('okf-' + id).textContent = 'Anúncio copiado');
+}
 function aprovar(id) {
-  navigator.clipboard?.writeText(id).catch(()=>{});
-  document.getElementById('ok-' + id).textContent = 'ID copiado. Cole no campo “ids” e clique em Run workflow.';
+  navigator.clipboard?.writeText(id).catch(() => {});
+  document.getElementById('okf-' + id).textContent = 'Código copiado. Cole no campo “ids” e clique em Run workflow.';
   window.open(`https://github.com/${REPO}/actions/workflows/publicar.yml`, '_blank', 'noopener');
 }
 
-// --- calculadora: mesma regra do garimpo/taxas.py ---
 function taxa(p, preco) {
   const t = G.config.taxas[p];
-  if (p === 'shopee') for (const [ate,pct,fixa0] of t.faixas) if (preco <= ate) {
-    let fixa = preco < 9 ? Math.min(fixa0, preco/2) : fixa0; if (t.cpf_acima_450_pedidos) fixa += 3; return preco*pct + fixa; }
-  if (p === 'tiktok') for (const [ate,pct,fixa] of t.faixas) if (preco <= ate) {
-    const extra = t.usa_programa_frete ? Math.min(preco*t.programa_frete_percentual, t.programa_frete_teto) : 0; return preco*pct + fixa + extra; }
-  if (p === 'mercadolivre') { const pct = t.tipo_anuncio === 'premium' ? t.percentual_premium : t.percentual_classico;
-    let fixa = 0; for (const [ate,v] of t.custo_fixo_abaixo_79) if (preco <= ate) { fixa = v; break; } return preco*pct + fixa; }
+  if (p === 'shopee') for (const [ate, pct, f0] of t.faixas) if (preco <= ate) { let f = preco < 9 ? Math.min(f0, preco / 2) : f0; if (t.cpf_acima_450_pedidos) f += 3; return preco * pct + f; }
+  if (p === 'tiktok') for (const [ate, pct, f] of t.faixas) if (preco <= ate) return preco * pct + f + (t.usa_programa_frete ? Math.min(preco * t.programa_frete_percentual, t.programa_frete_teto) : 0);
+  if (p === 'mercadolivre') { const pct = t.tipo_anuncio === 'premium' ? t.percentual_premium : t.percentual_classico; let f = 0; for (const [ate, v] of t.custo_fixo_abaixo_79) if (preco <= ate) { f = v; break; } return preco * pct + f; }
 }
-function lucro(p, preco, custo) { const c = G.config.custos; return preco - taxa(p,preco) - preco*c.imposto_percentual - c.embalagem - custo; }
-function sugerido(p, custo, m) { for (let x = 1; x < 5000; x = Math.round((x+0.1)*100)/100) if (lucro(p,x,custo)/x >= m) { const r = Math.floor(x)+0.9; return lucro(p,r,custo)/r >= m ? r : x; } }
+const lucroCalc = (p, preco, custo) => { const c = G.config.custos; return preco - taxa(p, preco) - preco * c.imposto_percentual - c.embalagem - custo; };
+function sugerido(p, custo, m) { for (let x = 1; x < 5000; x = Math.round((x + .1) * 100) / 100) if (lucroCalc(p, x, custo) / x >= m) { const r = Math.floor(x) + .9; return lucroCalc(p, r, custo) / r >= m ? r : x; } }
 function calc() {
   if (!G?.config) return;
-  const run = () => {
-    const c = G.config.custos, peso = +document.getElementById('c-peso').value, h = +document.getElementById('c-horas').value, k = Math.max(1, +document.getElementById('c-kit').value);
-    const unit = peso/1000*c.filamento_preco_kg*(1+c.perda_percentual) + c.impressora_watts/1000*h*c.energia_kwh + c.depreciacao_hora*h;
-    const custo = unit*k;
-    document.getElementById('c-saida').innerHTML = `<p class="sm mut">Custo de produção: <b style="color:var(--txt)">${R(custo)}</b>${k>1?` (${k} × ${R(unit)})`:''}</p>
-      <table><tr><th></th><th class="n">Preço sugerido (${P(c.margem_desejada)})</th><th class="n">Lucro</th><th class="n">Preço mínimo</th></tr>${
-      Object.keys(NOMES).map(p => { const s = sugerido(p,custo,c.margem_desejada), mn = sugerido(p,custo,0);
-        return `<tr><td>${NOMES[p]}</td><td class="n">${R(s)}</td><td class="n pos">${R(lucro(p,s,custo))}</td><td class="n mut">${R(mn)}</td></tr>`; }).join('')}</table>`;
-  };
-  ['c-peso','c-horas','c-kit'].forEach(id => document.getElementById(id).oninput = run); run();
+  const run = () => { const c = G.config.custos, peso = +document.getElementById('c-peso').value, h = +document.getElementById('c-horas').value, k = Math.max(1, +document.getElementById('c-kit').value);
+    const custo = (peso / 1000 * c.filamento_preco_kg * (1 + c.perda_percentual) + c.impressora_watts / 1000 * h * c.energia_kwh + c.depreciacao_hora * h) * k;
+    document.getElementById('c-saida').innerHTML = `<p class="sm mut">Custo de produção: <b style="color:var(--tinta)">${R(custo)}</b></p>
+      <table><tr><th></th><th class="n">Cobre</th><th class="n">Lucro</th><th class="n">Mínimo</th></tr>${Object.keys(NOMES).map(p => { const s = sugerido(p, custo, c.margem_desejada), mn = sugerido(p, custo, 0);
+      return `<tr><td>${NOMES[p]}</td><td class="n"><b>${R(s)}</b></td><td class="n pos">${R(lucroCalc(p, s, custo))}</td><td class="n mut">${R(mn)}</td></tr>`; }).join('')}</table>`; };
+  ['c-peso', 'c-horas', 'c-kit'].forEach(id => document.getElementById(id).oninput = run); run();
 }
 carregar();
 </script>
